@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0d12" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Cartas Contra la Humanidad — v1 Móvil</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #131720;
+    --panel-2: #1a202c;
+    --border: #2a3242;
+    --text: #f3f6fa;
+    --muted: #9aa6b8;
+    --accent: #3b82f6;
+    --accent-2: #22c55e;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --card-bg: #ffffff;
+    --card-ink: #0f172a;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  body {
+    padding-bottom: calc(84px + var(--safe-bottom));
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: calc(10px + var(--safe-top)) 14px 10px;
+    background: rgba(19, 23, 32, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.15;
+  }
+  .badge {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(59,130,246,0.18);
+    color: #93c5fd;
+    border: 1px solid rgba(59,130,246,0.35);
+    font-weight: 700;
+  }
+  .hdr-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  button, label.file-btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.success { background: var(--accent-2); border-color: var(--accent-2); color: #06210f; }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  .container {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .drawer {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .decks-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .deck-chip {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 7px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .deck-chip.active {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.18);
+  }
+  .deck-chip .name { font-size: 0.78rem; font-weight: 800; }
+  .deck-chip .cnt { font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+
+  .scores-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .score-chip {
+    flex: 0 0 auto;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .score-chip.zar { border-color: var(--warn); background: rgba(245,158,11,0.14); }
+  .score-chip.win { border-color: var(--accent-2); background: rgba(34,197,94,0.16); }
+
+  .black-card {
+    background: #050608;
+    border: 1px solid #303a4f;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+  .black-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .black-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.36;
+  }
+  .status-banner {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: #dbe4f0;
+    line-height: 1.35;
+  }
+  .submissions-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .submissions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .white-card {
+    background: var(--card-bg);
+    color: var(--card-ink);
+    border-radius: 13px;
+    padding: 11px;
+    min-height: 106px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2.5px solid transparent;
+    text-align: left;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+  .white-card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.32); }
+  .white-card.discard-target { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,0.32); }
+  .white-card.winner-card { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(34,197,94,0.38); }
+  .card-body { font-size: 0.86rem; font-weight: 700; line-height: 1.28; }
+  .card-foot {
+    font-size: 0.68rem;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  .hand-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .discard-box {
+    background: rgba(245,158,11,0.14);
+    border: 1px solid rgba(245,158,11,0.5);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .discard-actions { display: flex; gap: 8px; }
+
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    padding: 10px 14px calc(10px + var(--safe-bottom));
+    background: rgba(19, 23, 32, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sticky-bar .info { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>C·H</span>
+    <span class="badge">v1 Móvil · 8 cartas</span>
+  </div>
+  <div class="hdr-actions">
+    <button id="btnToggleMenu" type="button">Mazos/Pts</button>
+    <label class="file-btn" for="excelInput">Excel</label>
+    <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+    <button id="btnNewGame" class="primary" type="button">Reiniciar</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="menuDrawer" class="drawer">
+    <div>
+      <div class="section-title">Mazos activos (1 o varios)</div>
+      <div id="deckChips" class="decks-row"></div>
+    </div>
+    <div>
+      <div class="section-title">Marcador (meta: 7 pts)</div>
+      <div id="scoresStrip" class="scores-strip"></div>
+    </div>
+  </div>
+
+  <div class="black-card">
+    <div class="black-meta">
+      <span>Ronda <strong id="roundNum">1</strong></span>
+      <span id="pickBadge">Elige 1 carta</span>
+    </div>
+    <div id="blackCardText" class="black-text">Cargando mazo...</div>
+  </div>
+
+  <div id="statusBanner" class="status-banner">Selecciona tus cartas para enviar.</div>
+
+  <div id="discardBanner" class="discard-box hidden">
+    <div style="font-size:0.84rem;">
+      <strong>Regla extra:</strong> No ganaste la ronda. Toca 1 carta de tu mano para descartarla y robar otra, o pasa.
+    </div>
+    <div class="discard-actions">
+      <button id="btnConfirmDiscard" type="button" class="primary" style="flex:1;" disabled>Cambiar carta</button>
+      <button id="btnSkipDiscard" type="button" style="flex:1;">Pasar</button>
+    </div>
+  </div>
+
+  <div class="submissions-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="section-title" style="margin:0;">Cartas en mesa (<span id="subCount">0/0</span>)</div>
+      <button id="btnNextRound" type="button" class="success hidden">Siguiente ronda</button>
+    </div>
+    <div id="submissionsGrid" class="submissions-grid"></div>
+  </div>
+
+  <div class="hand-section">
+    <div class="section-title" style="margin:0;">Tu mano (<span id="handCount">0</span>/8 cartas)</div>
+    <div id="handGrid" class="hand-grid"></div>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <div id="stickyInfo" class="info">Mano: 8 cartas</div>
+  <button id="btnSubmitHand" type="button" class="primary" disabled>Enviar (0/1)</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const HAND_SIZE = 8;
+const EMBEDDED_DECKS = {"fn": {"name": "Fernán-Núñez (FN)", "questions": [{"text": "Fernán-Núñez es conocido en el mundo entero por __________.", "pick": 1}, {"text": "El último duque de Fernán-Núñez murió a causa de __________.", "pick": 1}, {"text": "Siempre que voy al Conde pido __________, porque me encanta.", "pick": 1}, {"text": "Me han dicho que el Quini abrirá un negocio de __________.", "pick": 1}, {"text": "La próxima boda en la familia Serrano será entre __________ y __________.", "pick": 2}, {"text": "(en pocas palabras): __________.", "pick": 1}, {"text": "(en pocas palabras): __________.", "pick": 1}, {"text": "(en pocas palabras): __________.", "pick": 1}, {"text": "(en pocas palabras): __________.", "pick": 1}, {"text": "Durante las obras del paseo se encontraron __________ enterrados.", "pick": 1}, {"text": "De pequeños nos encantaba __________ en el jardinito.", "pick": 1}, {"text": "Esta Nochebuena sorprenderé a los titos con __________.", "pick": 1}, {"text": "La prima Laura está feliz desde que ha probado __________ por las mañanas.", "pick": 1}, {"text": "En este cuadro del tito Fernando se ve a una niña __________.", "pick": 1}, {"text": "Al tito Miguel le gusta el gin-tonic con __________.", "pick": 1}, {"text": "El tito Juan Carlos ha enseñado a Cocó a __________.", "pick": 1}, {"text": "A la tita Francisca Luisa le gusta __________ mientras cocina.", "pick": 1}, {"text": "La tita Dolo nos enseñó a __________ en la guarde.", "pick": 1}, {"text": "El Noli ha sacado un licor que te hace __________.", "pick": 1}, {"text": "El tito Francisco ha aprendido a tocar la guitarra con __________.", "pick": 1}, {"text": "El secreto del pollo Stroganoff de la tita Raquel es __________.", "pick": 1}, {"text": "La última vez que estuve en el Pilla, me encontré __________ en la ensaladilla.", "pick": 1}, {"text": "El alcalde de Fernán-Núñez ha propuesto que __________ sea gratis para todos.", "pick": 1}, {"text": "Los socios del Casino están obligados a __________ una vez al mes.", "pick": 1}, {"text": "En las fiestas de Fernán-Núñez nunca falta __________.", "pick": 1}, {"text": "Antes, la gente se juntaba en la plaza para __________, ¿qué te parece?", "pick": 1}, {"text": "La prima María es experta en __________.", "pick": 1}, {"text": "El tito Salvador ha vendido los olivos y va a dedicarse a __________.", "pick": 1}, {"text": "En la próxima cabalgata de Reyes de Fernán-Núñez, __________ hará de rey Baltasar.", "pick": 1}, {"text": "Lo que nunca puede faltar en casa de los Serrano en Nochebuena: __________.", "pick": 1}, {"text": "En Semana Santa, es tradición en Fernán-Núñez decorar las calles con __________.", "pick": 1}, {"text": "Como hizo Matemáticas, la prima María lo sabe todo sobre __________.", "pick": 1}, {"text": "La última comida en casa del tito Gerardo se vio arruinada por __________.", "pick": 1}, {"text": "El alcalde de Fernán-Núñez ganó las últimas elecciones gracias a __________.", "pick": 1}, {"text": "Juan Serrano me ha dicho que __________ 30 veces al día me hará bajar de peso.", "pick": 1}, {"text": "La prima Eli está enseñando a sus alumnos a __________.", "pick": 1}, {"text": "Sergio dice que antes de casarse prefiere __________.", "pick": 1}, {"text": "La policía paró al primo Juan por conducir bajo los efectos de __________.", "pick": 1}, {"text": "Cuando Raquel termine el máster, me pondrá un poco de __________ en la cara.", "pick": 1}, {"text": "La prima María Teresa está entrenando duro para el torneo de __________.", "pick": 1}, {"text": "La tita Isabel dice que __________ está muy de moda en Barcelona.", "pick": 1}, {"text": "En las clases de yoga, la tita Mari Carmen ha aprendido la postura de __________.", "pick": 1}, {"text": "Dos cosas tiene Fernán-Núñez que no tiene Montemayor: __________ y __________.", "pick": 2}, {"text": "Fernán-Núñez no es Montilla, pero al menos se puede __________ por la calle.", "pick": 1}, {"text": "Se ha demostrado que el aceite de Fernán-Núñez es el mejor para __________.", "pick": 1}, {"text": "La prima Laura se ha hecho viral en TikTok por __________.", "pick": 1}, {"text": "¡Dios mío, el tito Juan Carlos ha construido __________ con __________!", "pick": 2}, {"text": "La prima Dolo me ha prometido __________ el año que viene.", "pick": 1}, {"text": "El primo Gerardo me ha confesado que le gusta demasiado __________.", "pick": 1}, {"text": "La prima Francisca nos ha pedido que la llamemos “__________”, en lugar de Kika.", "pick": 1}, {"text": "¿Qué pido siempre que voy a Los Caballos? __________.", "pick": 1}, {"text": "Cuando voy al Budha me gusta __________ con todo el mundo.", "pick": 1}, {"text": "__________ es más divertido cuando nos juntamos todos los primos.", "pick": 1}, {"text": "¿Qué se trajeron Dolo y María Teresa de su último viaje a Marrakech? __________.", "pick": 1}, {"text": "(en pocas palabras): __________.", "pick": 1}], "answers": ["Salir de cuartelillos", "El clan de los Serrano", "Raquel siendo puntual", "Salir de tranqui con el primo Juan", "Echarse una carrera con la prima Dolo", "Hacerse un selfi con el primo Gerardo", "El Susitao", "La Hermandad del Huerto", "Un chupito de pionono", "Ir a caballo por no tener puntos en el carnet", "La Nochebuena en casa de la tita Raquel", "Los primos que nunca vienen", "Un juego-acertijo de la prima María Teresa", "Un hornazo de 200 kilos", "El gimnasio de Gonzalo", "Un Serrano en la Casa Blanca", "Las cajeras del Iberplus", "Marikilla Kikiricaña"]}, "generico": {"name": "Genérico", "questions": [{"text": "“Te regalo __________ para cuando quieras __________.” ♫", "pick": 2}, {"text": "__________, a eso llamo yo una grata sorpresa.", "pick": 1}, {"text": "¿Recuerdas cuando éramos jóvenes y sólo pensábamos en __________?", "pick": 1}, {"text": "Un poco de __________ mezclado con __________ y voilà: __________.", "pick": 3}, {"text": "__________, en la cadena SER.", "pick": 1}, {"text": "El nuevo TESLA® autoconducido tiene __________ en lugar de volante.", "pick": 1}, {"text": "¡Increíble, después de __________, aún vive!", "pick": 1}, {"text": "“__________”, el manual definitivo.", "pick": 1}, {"text": "__________, ¿lo sientes?", "pick": 1}, {"text": "__________ es el gran mal de nuestro tiempo.", "pick": 1}, {"text": "__________ estuvo prohibido en Estados Unidos hasta el siglo XXI.", "pick": 1}, {"text": "En el instituto me saltaba las clases para __________.", "pick": 1}, {"text": "Mujeres, fama, dinero, todo lo perdí por culpa de __________.", "pick": 1}, {"text": "La OMS advierte de que abusar de las bebidas energéticas produce __________.", "pick": 1}, {"text": "A Johann Wolfgang von Goethe sólo le gustaban dos cosas: __________ y __________.", "pick": 2}, {"text": "__________ está bien, pero __________ está mejor.", "pick": 2}, {"text": "__________ causa furor entre las adolescentes.", "pick": 1}, {"text": "__________ ha llegado para quedarse.", "pick": 1}, {"text": "“¿A quién no le va gustá __________ del siglo primero?”", "pick": 1}, {"text": "En la última edición de OT, el ganador destacó por __________.", "pick": 1}, {"text": "Que __________ resultaría útil, quién lo hubiera imaginado.", "pick": 1}, {"text": "¿__________? En principio, sí, pero de momento no.", "pick": 1}, {"text": "En la antigua China, __________ se consideraba una muestra de respeto.", "pick": 1}, {"text": "Me llaman “__________”, porque me gusta demasiado __________.", "pick": 2}, {"text": "“Se me acaba el argumento y la metodología cada vez que se aparece frente a mí __________.” ♫", "pick": 1}, {"text": "La inteligencia artificial ya es capaz de __________ por sí sola.", "pick": 1}, {"text": "__________, siempre dos mejor que uno.", "pick": 1}, {"text": "La próxima misión de la NASA será capitaneada por __________.", "pick": 1}, {"text": "Giordano Bruno fue juzgado y quemado en la hoguera por __________.", "pick": 1}, {"text": "¡Dios mío, no eran señales alienígenas, sino __________!", "pick": 1}, {"text": "¿Es un pájaro? ¿Es un avión? ¡No, es __________!", "pick": 1}, {"text": "El camino al infierno está empedrado de __________.", "pick": 1}, {"text": "¿Qué lleva en su bolso Rossy de Palma? __________.", "pick": 1}, {"text": "La capacidad de __________ es lo que nos hace humanos.", "pick": 1}, {"text": "“Vivir sola es como __________”. Marilyn Monroe.", "pick": 1}, {"text": "Noctívago: dícese de la persona que gusta de __________.", "pick": 1}, {"text": "Amanuense: dícese de la persona que tiene por oficio __________.", "pick": 1}, {"text": "“No hay nada tan bello como __________, nada más amado que __________.” ♫", "pick": 2}, {"text": "“Ese beso de tu boca que me sabe a __________.” ♫", "pick": 1}, {"text": "“Porque este amor siempre sabe hacerme __________.” ♫", "pick": 1}, {"text": "“Vamos con afán, todos a la vez, a buscar con ahínco __________.” ♫", "pick": 1}, {"text": "El nuevo iPhone “__________” viene con __________.", "pick": 2}, {"text": "Para mí una Cruzcampo fresquita es como __________.", "pick": 1}, {"text": "Ya lo dijo Fito Páez: “El amor es como __________”.", "pick": 1}, {"text": "Me gusta __________, pero sin abusar.", "pick": 1}, {"text": "En pocas palabras: __________.", "pick": 1}, {"text": "En pocas palabras: __________.", "pick": 1}, {"text": "En pocas palabras: __________.", "pick": 1}, {"text": "__________, pensado por la mujer, para la mujer.", "pick": 1}, {"text": "愚蠢的 (traducción) __________.", "pick": 1}, {"text": "Se abre el telón y se ve __________. ¿Cómo se llama la película? __________.", "pick": 2}, {"text": "Mi propósito de Año Nuevo fue __________, y vaya si lo he cumplido.", "pick": 1}, {"text": "__________ tiene un periodo de pruebas de 30 días.", "pick": 1}, {"text": "Tengo mono de __________.", "pick": 1}, {"text": "“__________ que no lo separe el hombre.”", "pick": 1}, {"text": "El nuevo single de Shakira es un alegato en contra de __________.", "pick": 1}, {"text": "La UFC dejó de ser un deporte el día en que McGregor probó __________.", "pick": 1}, {"text": "__________, es el secreto de Nadal para seguir siendo competitivo.", "pick": 1}, {"text": "Año 3000, __________ ha caído, sólo un reducido grupo de __________ resiste.", "pick": 2}, {"text": "__________ es lo mismo que __________, pero con el doble de __________.", "pick": 3}, {"text": "__________ bien mezclado con un poco de __________, y voilá: __________.", "pick": 3}, {"text": "En una fiesta desenfrenada nunca falta __________.", "pick": 1}, {"text": "El nuevo TESLA® autodirigido viene equipado con __________ en lugar de volante.", "pick": 1}, {"text": "¿ __________? El gran mal de nuestro siglo, sin duda.", "pick": 1}, {"text": "__________ estuvo prohibido en China hasta el siglo XXI.", "pick": 1}, {"text": "__________, en su canal de OnlyFans, no hace más que __________.", "pick": 2}, {"text": "Durante la carrera, me saltaba clases para ir a __________.", "pick": 1}, {"text": "__________ es de sabios.", "pick": 1}, {"text": "El nuevo desafío viral de TikTok: __________ en un funeral.", "pick": 1}, {"text": "STAR WARS®: “__________”. La saga continúa.", "pick": 1}, {"text": "Después de la Kings League, Piqué organizará una competición de __________.", "pick": 1}, {"text": "La IA pronto será capaz de __________ por sí sola.", "pick": 1}, {"text": "¿__________? Dos mejor que uno.", "pick": 1}, {"text": "__________, ¡Por Dios, haz que pare!", "pick": 1}, {"text": "Yo también sufro de __________, pero __________ me lo alivia.", "pick": 2}, {"text": "__________ es lo que más aprecio en una persona.", "pick": 1}, {"text": "Para ser un verdadero Jedi, primero debes aprender a __________.", "pick": 1}, {"text": "No pienses, no respires, sólo siente __________.", "pick": 1}, {"text": "Como decía Unamuno: \"__________\".", "pick": 1}, {"text": "\"Aprende a vivir y sabrás __________ bien.\" Confucio.", "pick": 1}, {"text": "¡Cómo me mola el Transformer que se convierte en __________!", "pick": 1}, {"text": "El COVID fue una estrategia del gobierno para ocultar __________.", "pick": 1}, {"text": "Si viajas en el tiempo, recuerda que __________ está totalmente prohibido.", "pick": 1}, {"text": "__________ se antoja inevitable.", "pick": 1}, {"text": "Si __________ no me funciona, probaré (a) __________.", "pick": 2}, {"text": "Durante la autopsia de Bin Laden se encontraron __________.", "pick": 1}, {"text": "El último huevo Kinder traía dentro __________.", "pick": 1}, {"text": "¿__________? ¡Jamás!", "pick": 1}, {"text": "En resumidas cuentas, ser madre es como __________.", "pick": 1}, {"text": "Hasta que un día descubrí que __________ podría __________.", "pick": 2}, {"text": "G.R.R. Martin confiesa que para acabar la saga necesitará __________.", "pick": 1}, {"text": "Me gusta llegar a casa y encontrar a mi mujer (con) __________.", "pick": 1}, {"text": "__________, ojalá se me hubiera ocurrido a mí primero.", "pick": 1}, {"text": "Como padre, procuro que mis hijos dediquen tiempo a __________.", "pick": 1}, {"text": "¿__________? No lo descarto.", "pick": 1}, {"text": "Mi pareja al llegar al orgasmo siempre grita: \"¡__________!\".", "pick": 1}, {"text": "Niño, en lugar de morcilla, ponle __________ a las lentejas, verás qué rico.", "pick": 1}, {"text": "Como no tenía batidora, usé __________ para hacer la mayonesa.", "pick": 1}, {"text": "En mi familia __________ nos parece lo más normal del mundo.", "pick": 1}, {"text": "No es justo que me marginen por __________.", "pick": 1}, {"text": "Creemos que el sospechoso trató de __________ antes de huir.", "pick": 1}, {"text": "En el futuro __________ por fin será legal.", "pick": 1}, {"text": "Creemos que el asesino utilizó __________ como arma.", "pick": 1}, {"text": "Los orangutanes usan sus genitales para __________.", "pick": 1}, {"text": "En los primates, los machos se distinguen de las hembras por __________.", "pick": 1}, {"text": "Cierta hinchazón acompañada de picores suele ser síntoma de __________.", "pick": 1}, {"text": "\"Benditos aquellos que van a __________.\"", "pick": 1}, {"text": "__________ es mi Metadona.", "pick": 1}, {"text": "__________ acabará contigo.", "pick": 1}, {"text": "\"Para alcanzar la sabiduría, __________ debes\". Maestro Yoda.", "pick": 1}, {"text": "Mi carrera por la presidencia se vio arruinada por __________.", "pick": 1}, {"text": "Quiero aprender a __________ como tú lo haces.", "pick": 1}, {"text": "“Dios nos libre de __________.”", "pick": 1}, {"text": "Vive deprisa, como si fueras a __________ mañana.", "pick": 1}, {"text": "__________ es lo único que los españoles aprendimos de los mayas.", "pick": 1}, {"text": "En un apocalipsis zombi, __________ será nuestra salvación.", "pick": 1}, {"text": "__________, tampoco me parece la gran cosa.", "pick": 1}, {"text": "__________ se desmadró cuando las autoridades permitieron __________.", "pick": 2}, {"text": "El juego del Barcelona de Xavi consistía en __________.", "pick": 1}, {"text": "Fui cancelado en Twitter por __________.", "pick": 1}, {"text": "¿__________?, cancelado. ¿__________?, cancelado. __________?, ¡cancelado!", "pick": 3}, {"text": "La ultraderecha alemana quiere __________, y a mí me parece bien.", "pick": 1}, {"text": "“Señor Presidente, __________ es un derecho inalienable de los españoles.”", "pick": 1}, {"text": "Recuerdo la hora exacta, porque acababa de __________.", "pick": 1}, {"text": "La actuación consiste en __________ durante dos horas.", "pick": 1}, {"text": "__________ es lo contrario de la maternidad.", "pick": 1}, {"text": "A __________ se le recordará por __________.", "pick": 2}, {"text": "¿__________? Tiene que ser premeditado.", "pick": 1}, {"text": "¿Por qué te gusta tanto __________? ¿Acaso eres __________?", "pick": 2}, {"text": "¿El secreto de los japoneses para alargar la vida? __________.", "pick": 1}, {"text": "¿__________ con __________? Posible pero improbable.", "pick": 2}, {"text": "__________, lo acepto gustosamente.", "pick": 1}, {"text": "Su Ilustrísima Señoría, Don/ña __________.", "pick": 1}, {"text": "\"Sin duda será, convencido estoy, __________ lleno de ilusión\". ♫", "pick": 1}, {"text": "__________ siempre será bien recibida en esta casa.", "pick": 1}, {"text": "__________ es algo que esperamos desde hace tiempo.", "pick": 1}, {"text": "¿__________ gratis? Tendré que probarlo.", "pick": 1}, {"text": "Voy a __________ de nuevo, pero esta vez sin ayuda.", "pick": 1}, {"text": "No te enfades porque me guste __________.", "pick": 1}, {"text": "__________ me hace volar.", "pick": 1}, {"text": "\"__________, para el hombre.\"", "pick": 1}, {"text": "Estas navidades, regala __________ y disfruta en familia.", "pick": 1}, {"text": "__________ con mis suegros será divertido.", "pick": 1}, {"text": "__________ bien temprano, no puede fallar.", "pick": 1}, {"text": "Como le dijo Laporta a Xavi, \"Te permito __________ porque eres tú\".", "pick": 1}, {"text": "__________, ¿eres tú?", "pick": 1}, {"text": "__________, ¡eso no lo vi venir!", "pick": 1}, {"text": "Te miro y me acuerdo de __________.", "pick": 1}, {"text": "JAJAJA, ¡__________ era yo, motherfuckers!", "pick": 1}, {"text": "__________, visto en Pinterest.", "pick": 1}, {"text": "¿__________? ¿Peeeerdona?", "pick": 1}, {"text": "__________ no se aconseja en lactantes.", "pick": 1}, {"text": "__________, sí, pero sólo con consentimiento de los padres.", "pick": 1}, {"text": "__________ estuvo de moda en los 80.", "pick": 1}, {"text": "Te cambio __________ por __________.", "pick": 2}, {"text": "Notificación del Santander: “__________”.", "pick": 1}, {"text": "__________ ya es posible gracias a __________.", "pick": 2}, {"text": "Dile sí a __________.", "pick": 1}, {"text": "__________ genuinamente nuestro.", "pick": 1}, {"text": "“__________- ROBOT” es mucho más rápido y eficaz.", "pick": 1}, {"text": "Nuevo “__________- XXL”, cuando el tamaño SÍ importa.", "pick": 1}, {"text": "__________ sólo tuvo gracia las 10 primeras veces.", "pick": 1}, {"text": "A estas edades, es normal __________.", "pick": 1}, {"text": "¿ __________? Eso no te lo enseñan en la universidad.", "pick": 1}, {"text": "__________ - (INICIAR)", "pick": 1}, {"text": "__________ -Pulsa “ESC” para cancelar.", "pick": 1}, {"text": "“Lo sentimos, __________ no está disponible en estos momentos.”", "pick": 1}, {"text": "Ya hay una asignatura sobre __________ en 1º de la ESO.", "pick": 1}, {"text": "__________, requiere de intervención inmediata.", "pick": 1}, {"text": "Antes los alumnos salían del colegio preparados para __________.", "pick": 1}, {"text": "Está la gente ahora dándose tortas por __________.", "pick": 1}, {"text": "Modo “__________” - ON", "pick": 1}, {"text": "__________ no es lo que era.", "pick": 1}, {"text": "__________, así me paso yo las tardes.", "pick": 1}, {"text": "¿__________ __________? No te lo puedo creer.", "pick": 2}, {"text": "¿Quedarte en la cama __________ te parece normal?", "pick": 1}, {"text": "Tú __________ y yo __________, ¿qué me dices?", "pick": 2}, {"text": "Si ya te hemos visto __________. ¿Qué puede ser peor?", "pick": 1}, {"text": "Si no has probado __________, no lo has probado todo.", "pick": 1}, {"text": "\"Soy 7 veces más fuerte que tú y veloz, y siempre estoy __________.\" ♫", "pick": 1}, {"text": "¿__________? No es forma de llegar a viejo.", "pick": 1}, {"text": "__________ disimuladamente, Así lo haría yo.", "pick": 1}, {"text": "¿__________ en lugar de dientes? ¡Vaya faena!", "pick": 1}, {"text": "La Copa del Mundo de __________ en DAZN.", "pick": 1}, {"text": "__________ no lo entiendo, ni lo entenderé nunca.", "pick": 1}, {"text": "¡Cuidado: __________!", "pick": 1}, {"text": "__________, a veces me mira y pareciera que entiende.", "pick": 1}, {"text": "__________ es lo mejor, creedme.", "pick": 1}, {"text": "__________ no duele, y sólo dura un segundo.", "pick": 1}, {"text": "__________ a la vez y por detrás sería más fácil.", "pick": 1}, {"text": "__________ lo está petando fuerte.", "pick": 1}, {"text": "__________ sabe mejor con __________.", "pick": 2}, {"text": "__________ sabe un poco agrio, pero me gusta.", "pick": 1}, {"text": "Las ratas de laboratorio resuelven laberintos un 50% más rápido al ser expuestas a __________.", "pick": 1}, {"text": "La LFP ha prohibido __________ porque da demasiada ventaja a los jugadores.", "pick": 1}, {"text": "“María Manuela ¿me escuchas? Yo de vestidos no entiendo, pero sí que de veras me gusta __________.”", "pick": 1}, {"text": "__________ es demasiado para mí, si quieres compartimos.", "pick": 1}, {"text": "__________, medalla de oro en __________.", "pick": 2}, {"text": "“__________ revitaliza cuerpo y mente.”", "pick": 1}, {"text": "__________ LAND donde __________ es posible.", "pick": 2}, {"text": "“__________” (dale like)", "pick": 1}, {"text": "“Lo difícil no es llegar, sino __________.”", "pick": 1}, {"text": "__________, JUST DO IT.", "pick": 1}, {"text": "__________ __________ en 3, 2, 1…", "pick": 2}, {"text": "… y Dios dijo: “Hágase __________”.", "pick": 1}, {"text": "“Y mírame a la cara, y atrévete a __________.” ♫", "pick": 1}, {"text": "“__________”, basado en hechos reales.", "pick": 1}, {"text": "__________ está genial (guiño, guiño).", "pick": 1}, {"text": "“Dios, con __________, ¿no se te habrá ido la mano?”", "pick": 1}, {"text": "“Y recuerden niños, nunca olviden __________ y __________.”", "pick": 2}, {"text": "__________ (ABORTAR)", "pick": 1}, {"text": "¿Qué me ofreció la CIA por mi silencio? __________.", "pick": 1}, {"text": "¿Qué le pedí al Diablo a cambio de mi alma? __________.", "pick": 1}, {"text": "__________, es un efecto secundario de la vacuna COVID.", "pick": 1}, {"text": "__________ es un lujo que no me puedo permitir.", "pick": 1}, {"text": "__________... lo que nos faltaba.", "pick": 1}, {"text": "Se me da bien __________, se conoce que en otra vida fui __________.", "pick": 2}, {"text": "Es sabido que __________ tiene por costumbre __________.", "pick": 2}, {"text": "Eres más feo que __________.", "pick": 1}, {"text": "Eres más guarro que __________.", "pick": 1}, {"text": "Tan rápido como __________.", "pick": 1}, {"text": "¿ __________? ¿Cóoooomo?", "pick": 1}, {"text": "¿Qué hizo mejorar la condición física del Barcelona? __________.", "pick": 1}, {"text": "__________, el Obama blanco.", "pick": 1}, {"text": "__________, ¿dónde está el problema?", "pick": 1}, {"text": "¿Qué me produce satisfacción inmediata? __________.", "pick": 1}, {"text": "__________, ¡atrássss!", "pick": 1}, {"text": "__________, lo conozco, lo inventé yo.", "pick": 1}, {"text": "“Felicitá, es __________, __________, la felicitá…” ♫", "pick": 2}, {"text": "¿Qué es el Comunismo? __________.", "pick": 1}, {"text": "La Iglesia de la Cienciología predica las bondades de __________.", "pick": 1}, {"text": "Con la nueva ley de educación, __________ será obligatorio en las escuelas.", "pick": 1}, {"text": "El Salvador, destino turístico desde que Bukele aprobó __________.", "pick": 1}, {"text": "“__________ton”, es el baile de moda.", "pick": 1}, {"text": "__________ me hace sentirme joven de nuevo.", "pick": 1}, {"text": "“__________, sará perché ti amo.” ♫", "pick": 1}, {"text": "__________, no te pido que lo superes, iguálamelo.", "pick": 1}, {"text": "Traer un bebé al mundo es como __________.", "pick": 1}, {"text": "Cuando me hice miembro del sindicato no contaba con __________.", "pick": 1}, {"text": "__________ sirve para que __________ sea más fácil.", "pick": 2}, {"text": "__________ es algo que viene y va.", "pick": 1}, {"text": "¿__________? No, gracias, no estoy de humor.", "pick": 1}, {"text": "__________ en exceso puede ser peligroso.", "pick": 1}, {"text": "La clave está en __________ menos y __________ más.", "pick": 2}, {"text": "__________, es cuestión de tiempo y fe.", "pick": 1}, {"text": "(en pocas palabras) __________.", "pick": 1}, {"text": "(en pocas palabras) __________.", "pick": 1}, {"text": "(en pocas palabras) __________.", "pick": 1}, {"text": "Si yo fuera tú, me olvidaría de __________ por un tiempo.", "pick": 1}, {"text": "__________, ¡lo odio!", "pick": 1}, {"text": "Cuando papá encontró mi Satisfyer® le dije que era un juguete para __________.", "pick": 1}, {"text": "Durante la clase, haced el favor de guardar __________ donde yo no lo vea.", "pick": 1}, {"text": "La función se detuvo por culpa de __________ en modo vibración.", "pick": 1}, {"text": "Deberías probar __________ a la marinera.", "pick": 1}, {"text": "__________ es cosa de nazis.", "pick": 1}, {"text": "__________ es más limpio y más rápido que cocinar.", "pick": 1}, {"text": "__________, parece una apuesta muy arriesgada, Doc.", "pick": 1}, {"text": "Con la tecnología LG® Oled puedes ver __________ en 4k.", "pick": 1}, {"text": "¿Dónde están los que decían que __________ era imposible?", "pick": 1}, {"text": "__________ al revés es más fácil.", "pick": 1}, {"text": "Aquí hay gente que estuvo a favor de __________ y ahora lo niega.", "pick": 1}, {"text": "Cuando papá encontró mi Satisfyer le dije que servía para __________, y se lo creyó.", "pick": 1}, {"text": "__________ es un trabajo pensado para mí.", "pick": 1}, {"text": "\"Hágase __________\"", "pick": 1}, {"text": "__________, así se cantan los gitanos.", "pick": 1}, {"text": "Síguenos en Twitter, @__________.", "pick": 1}, {"text": "Me gusta subir a Instagram fotitos de __________.", "pick": 1}, {"text": "A tu boda iré con chaqueta, corbata y __________ en la cabeza.", "pick": 1}, {"text": "__________, no administrar en pacientes con __________.", "pick": 2}, {"text": "Mi cita perfecta acabó con __________.", "pick": 1}, {"text": "__________ de primero, __________ de segundo, y de postre __________.", "pick": 3}, {"text": "Soy __________ y estoy __________. Llámame.", "pick": 2}, {"text": "__________ me ha encantado. ¿Repetimos?", "pick": 1}, {"text": "¿ __________ ? __________ puede hacerlo mejor.", "pick": 2}, {"text": "El nuevo y malvado plan del Doctor Infierno consiste en __________.", "pick": 1}, {"text": "Mi primera labor como presidente será __________.", "pick": 1}, {"text": "Hay cosas que el dinero no puedo comprar, como __________.", "pick": 1}, {"text": "Se le ve más perdido que __________ en __________.", "pick": 2}, {"text": "Extraño como __________, torpe como __________.", "pick": 2}, {"text": "- ¿Y ahora quién podrá defenderme? - ¡Yo, __________!", "pick": 1}, {"text": "__________ es lo que haría un buen líder en esta situación.", "pick": 1}, {"text": "El nuevo superhéroe de Marvel tiene la capacidad de __________ con la mente.", "pick": 1}, {"text": "Según los taoístas, después de morir vamos a __________.", "pick": 1}, {"text": "Al abrir la fosa, en lugar de cadáveres encontraron cientos de __________.", "pick": 1}, {"text": "¿Cansado de __________? ¡Prueba ahora gratis __________ !", "pick": 2}, {"text": "La ingesta de este medicamento puede causar __________ en los niños.", "pick": 1}, {"text": "Donde se ponga __________, que se quite todo lo demás.", "pick": 1}, {"text": "En esa empresa está rotundamente prohibido __________.", "pick": 1}, {"text": "__________ se derrite en tu boca, no en tu mano.", "pick": 1}, {"text": "Supervivientes se puso interesante cuando llegó a la isla __________.", "pick": 1}, {"text": "Esta primavera, en El Corte Inglés, 2x1 en __________.", "pick": 1}, {"text": "Un informe de la ONU advierte sobre los riesgos de comer __________.", "pick": 1}, {"text": "¿Qué es lo que me han estado ocultando mis padres? __________.", "pick": 1}, {"text": "A los blancos les gusta __________.", "pick": 1}, {"text": "¿Qué mejora con los años? __________.", "pick": 1}, {"text": "Antes de matarle, señor Bond, me gustaría enseñarle __________.", "pick": 1}, {"text": "__________: probado en niños, aprobado por las madres.", "pick": 1}, {"text": "History Channel presenta: __________, la verdadera historia de __________.", "pick": 2}, {"text": "Y el premio de la Academia por __________ es para __________.", "pick": 2}, {"text": "\"Así es, yo maté a __________. ¿Cómo lo hice? __________.", "pick": 2}, {"text": "¿Qué me produce gases descontrolados? __________.", "pick": 1}, {"text": "¿Cuál es el vicio secreto de Superman? __________.", "pick": 1}, {"text": "¿ __________ ? ¡Ya hay una app para eso!", "pick": 1}, {"text": "El Paraíso está lleno de __________.", "pick": 1}, {"text": "¿Qué toma Vin Diesel para desayunar? __________.", "pick": 1}, {"text": "EE.UU. Ha empezado a enviar __________ a los niños de Afganistán.", "pick": 1}, {"text": "La guerra sólo sirve para __________.", "pick": 1}, {"text": "__________ , no puedo comer solo uno.", "pick": 1}, {"text": "¿ __________ ? ¡Es una trampa!", "pick": 1}, {"text": "La expresión francesa “Á qui mieux mieux” se podría traducir como __________.", "pick": 1}, {"text": "¿Qué ayuda a Pedro Sánchez a relajarse? __________.", "pick": 1}, {"text": "¿Qué me traje de mi último viaje a Marruecos? __________.", "pick": 1}, {"text": "Mientras flipaba con __________ se convirtió en __________.", "pick": 2}, {"text": "La medicina alternativa ahora usa las propiedades curativas de __________.", "pick": 1}, {"text": "Durante el sexo me gusta pensar en __________.", "pick": 1}, {"text": "Bebo para olvidar __________.", "pick": 1}, {"text": "__________: bueno hasta la última gota.", "pick": 1}, {"text": "¿Qué es ese sonido? __________.", "pick": 1}, {"text": "Nada como __________ para curar las hemorroides.", "pick": 1}, {"text": "Échame una mano prima, que viene __________ a __________.", "pick": 2}, {"text": "Mi receta para la felicidad: __________ por la mañana, __________ por la tarde y por la noche __________.", "pick": 3}, {"text": "Desde el monte más alto de Toronto se ve __________.", "pick": 1}, {"text": "¡Ave César! Los que van a __________ te saludan.", "pick": 1}, {"text": "Al final de la película descubres que Bruce Willis ha estado __________ todo el tiempo.", "pick": 1}, {"text": "La capacidad de __________ no te hace inteligente.", "pick": 1}, {"text": "La noche es __________ y alberga __________.", "pick": 2}, {"text": "¿Qué es lo único que puede destruir al Anillo Único? __________.", "pick": 1}, {"text": "¿A qué huelen las cosas que no huelen? A __________.", "pick": 1}, {"text": "¿Qué hace un gorrión muy gordo en lo alto de un pino? __________.", "pick": 1}, {"text": "De los creadores de “__________”, llega “__________”, la nueva serie de Netflix.", "pick": 2}, {"text": "Lo que no te mata te hace __________.", "pick": 1}, {"text": "Aquí huele a __________, y yo no he sido.", "pick": 1}, {"text": "¡Todo el mundo manos arriba! ¡Esto es __________!", "pick": 1}, {"text": "Los sátiros son seres mitológicos: mitad hombre, mitad __________.", "pick": 1}, {"text": "¿Te crees que soy __________ para poder __________?", "pick": 2}, {"text": "¡¡¡POR EL PODER DE GREYSKULL, YO TENGO __________!!!", "pick": 1}, {"text": "Tú no sabes lo que es pasarte todo el santo día __________.", "pick": 1}, {"text": "En este libro te explico cómo __________ sin morir en el intento.", "pick": 1}, {"text": "Murió por el ataque de __________.", "pick": 1}, {"text": "¡No soy una reina, soy __________!", "pick": 1}, {"text": "¡El __________ se va a acabar!", "pick": 1}, {"text": "La publicidad puede hacer milagros, Sprite solo puede __________.", "pick": 1}, {"text": "Algo se muere en __________ cuando __________ se va.", "pick": 2}, {"text": "No hace falta que te diga que me muero por tener __________.", "pick": 1}, {"text": "Mi suegra, como ya dije, estuvo allí una semana __________ por la noche, de día y por la mañana.", "pick": 1}, {"text": "Bailar pegados es bailar, es como estar __________.", "pick": 1}, {"text": "Soy __________ cuando estoy solo, y __________ si tú estás conmigo.", "pick": 2}, {"text": "__________ dura un segundo, pero __________ es para toda la vida.", "pick": 2}, {"text": "¡Y si llamas antes de las doce, llévate de regalo __________ !", "pick": 1}, {"text": "__________ : el 99% de los médicos lo recomienda.", "pick": 1}, {"text": "__________ conduciría de seguro a un conflicto armado con __________.", "pick": 2}, {"text": "__________ no es propio de una doncella.", "pick": 1}, {"text": "Un buen Primer Ministro precisa carisma y __________.", "pick": 1}, {"text": "Como más me gustan los huevos es __________.", "pick": 1}, {"text": "No, no es amoooooor. Lo que tú sieeenteees se llama __________.", "pick": 1}, {"text": "En el último libro de Juego de Tronos, Jon Snow se enfrentará a __________.", "pick": 1}, {"text": "J.K. Rowling anuncia nuevo libro, se titulará: “Harry Potter y __________”.", "pick": 1}, {"text": "En la nueva entrega del Caballero Oscuro, __________ hará de Batman.", "pick": 1}, {"text": "- ¿Cómo quieres morir? - Con la barriga llena, __________ en una mano, y __________ en la boca de una doncella.", "pick": 2}, {"text": "Vuelven Héroes del Silencio con nueva gira: “__________”.", "pick": 1}, {"text": "¿Qué tendrá __________ que a todas horas llora que llora por __________?", "pick": 2}, {"text": "¿Qué es la vida? __________.", "pick": 1}, {"text": "Me llamo __________, pero tú puedes llamarme __________.", "pick": 2}, {"text": "\"Con 10 cañones por banda, viento en popa, a toda vela, no corta el mar sino vuela __________.\"", "pick": 1}, {"text": "La muerte podría deberse a la ingesta masiva de __________.", "pick": 1}, {"text": "__________ : es el nuevo thriller de los hermanos Cohen.", "pick": 1}, {"text": "En la cabalgata de este año, __________ hará de Baltasar.", "pick": 1}, {"text": "El Barcelona se hace con los servicios de Luis Felipe Madeira Caeiro, alias “__________”.", "pick": 1}, {"text": "\"20.000 leguas de __________\", buena novela.", "pick": 1}, {"text": "\"En efecto, muchos que viven merecen __________, y algunos que mueren merecerían __________.\"", "pick": 2}, {"text": "\"En un agujero, en el suelo, vivía __________.\"", "pick": 1}, {"text": "- ¡Marty, tienes que venir conmigo! - ¿A dónde, Doc? - ¡De regreso a __________.", "pick": 1}, {"text": "¡Pero Doc, has construido una máquina del tiempo con __________!", "pick": 1}, {"text": "La OMS ha aprobado el uso terapéutico de __________.", "pick": 1}, {"text": "Ya en cines “__________”, el nuevo drama de Almodóvar.", "pick": 1}, {"text": "\"Pedro, tú eres piedra, y sobre ti edificaré __________.\"", "pick": 1}, {"text": "La venganza es un plato que se sirve __________.", "pick": 1}, {"text": "Representando a España en la ceremonia de los Juegos Olímpicos estará __________.", "pick": 1}, {"text": "¡Ríe ahora, pero mi venganza será __________!", "pick": 1}, {"text": "\"Luke, yo soy __________. \"", "pick": 1}, {"text": "\"El miedo lleva a la ira, la ira lleva al odio, el odio al sufrimiento, el sufrimiento a __________.\"", "pick": 1}, {"text": "__________®, lea las instrucciones de uso y en caso de duda consulte a __________.", "pick": 2}, {"text": "Los sumerios adoraban a __________, dios de __________.", "pick": 2}, {"text": "Se apostó el reloj a que era capaz de meterse __________ por el culo… y ganó.", "pick": 1}, {"text": "__________, perfecto en teoría, desastroso en la práctica.", "pick": 1}, {"text": "Sólo le pido a Dios __________.", "pick": 1}, {"text": "Lo que no podían imaginar es que al llegar a Katmandú se encontrarían __________.", "pick": 1}, {"text": "Nuevos Chocapic, deliciosos copos de maíz recubiertos de __________.", "pick": 1}, {"text": "En mi próximo truco sacaré __________ de __________.", "pick": 2}, {"text": "__________, a tonto no te gana nadie.", "pick": 1}, {"text": "Todo gran hombre debe leer “El Arte de __________” de Sun Tzu.", "pick": 1}, {"text": "Viejo proverbio chino: “Sólo __________ puede __________.”", "pick": 2}, {"text": "¿Cómo conseguí mi ascenso? __________.", "pick": 1}, {"text": "Me casaría con __________, pero me iría a la cama con __________.", "pick": 2}, {"text": "頁 設 是 煵 (traducción) __________.", "pick": 1}, {"text": "Mi pareja se ha hecho ovolactovegetariana y ahora sólo come __________.", "pick": 1}, {"text": "“Sólo existen dos cosas infinitas: el universo y __________.” Albert Einstein.", "pick": 1}, {"text": "La derivada de la raíz de un polinomio, cuando X tiende a infinito es igual a __________.", "pick": 1}, {"text": "Cuando me apunté al Partido no contaba con __________.", "pick": 1}, {"text": "El nuevo Satisfyer 3000 promete __________.", "pick": 1}, {"text": "¿Me aconsejas __________ a la marinera?", "pick": 1}, {"text": "Mi propósito era __________ más a menudo. Y lo he cumplido.", "pick": 1}, {"text": "__________ se disfruta más en cámara superlenta.", "pick": 1}, {"text": "Lo siento, ahora no puedo, me pillas justo __________.", "pick": 1}, {"text": "Por culpa de un error de marketing El Corte Inglés ha dejado de vender __________.", "pick": 1}, {"text": "Era la primera vez que Sam veía una batalla de __________ contra __________, y no le gustó nada.", "pick": 2}, {"text": "No jure que caminará en las tinieblas quien no ha visto __________.", "pick": 1}, {"text": "Los orcos tuvieron que retroceder ante __________.", "pick": 1}, {"text": "Un mago nunca llega tarde, Frodo Bolsón, ni pronto. Llega exactamente __________.", "pick": 1}, {"text": "No te entrometas en asuntos de __________, pues son astutos y de cólera fácil.", "pick": 1}, {"text": "Ante la duda, un hombre de bien ha de confiar en __________.", "pick": 1}], "answers": ["Que te aliñen el berberecho", "Enterrar el teleñeco", "Gatos, muchos gatos, demasiados gatos", "Tener garbanzos por dedos", "Chupar sapos alucinógenos", "Que tu coche sea tu casa", "Petarlo fuerte", "Restos de sangre en las heces", "Una piel de banana", "Heredar cientos de bragas", "“Bruta, ciega, sordomuda, torpe trasto y testadura.” ♫", "Un Furby® sexual", "Tener sexo por correspondencia", "Tu culo en bragas", "Mi madre, como siempre", "Un pepino marino", "Mis huevos colgones", "Microinfartos", "Seducir a señores mayores para robarles", "Vivir entre cartones", "Un espasmo en un huevo", "Nathy Peluso", "Orejas abatibles", "Un cagómetro", "Diarrea explosiva", "Un consolador de IKEA®", "Comer mierda de gato", "Estar muerto por dentro", "Hablar como un mafioso y llorar como una nenaza", "Fotos de niños tomadas desde un arbusto", "Ser follamigos para siempre", "Que te funen", "La puñetera Karol G.", "La cosa más bella jamás creada", "Un micropene poderoso", "Niños gordos en bicicleta", "Meterse las manos en los bolsillos para rascarse los huevos disimuladamente", "Viajar en el tiempo y descubrir que eres tu propio abuelo", "Hacerse un tacto rectal por gusto", "Cocaína, por ejemplo", "Peos rancios", "Beber tu propia orina para ahorrar agua", "Comprar y vender cosas para ligarte al repartidor", "Oler a culo", "Un sándwich de mierda", "Vomitar y reír a la vez", "Lunares con pelos", "El Mishuevosaurus-Rex", "Un culo peludo", "Pipi Nalgaslargas", "To’ el mondongo", "Un pachú", "Machacarse en el gimnasio para morir fuerte", "Que te den bambú", "“Bailar cachete con cachete, pechito con pechito y ombligo con ombligo.” ♫", "Mirar con ojos golosones", "Un vape con sabor a chumino", "La moda de blanquearse el ojete", "Depilarse las nalgas", "Unos glúteos tonificados", "Cagarrutas", "Gurripatos", "¡¡¡TROCOTRÓ!!!", "Bolas chinas del chino", "Las veinte mil mierdas que le echan al gin-tonic", "Una espada láser con modo vibración", "Dos buenas galletas, “PIN PAN”", "Pumuki, el gnomo farlopero", "Cuando me suda el ojete", "Dormir con un ojo abierto, el del culo", "Hacer la lechuza: Uuu, Uuu", "Usar un chupete de consolador", "¡¡¡DANZA KUDURO!!!", "Enterrarse en la arena con la picha afuera", "Pata de pato", "Un cucudrulu", "Montar un trío para conocer gente", "Comer lo que otros cagan", "Bajarse el calzón y sacarse la chorra", "12 salchichas JUMBO", "Espiar a la vecina", "Fumar por la oreja", "Abortar de un peo", "Que se te irrite el ano", "Sudar por el bigote", "ChatGPT - porno", "Un culo muy gojjjdo", "Peer a culo lleno", "Vida inteligente en mi ano", "Sentirme muy muy sexy", "Detectar imbéciles en un radio de 10 km.", "Que te salgan espaguetis por la nariz", "100% piel de prepucio", "El pitisú", "Un hámster entrenado para masturbar", "Cara de acelga", "El muslamen", "Salir a la calle como una fulana", "Una buena butifarra", "Menear la colita", "Enterrarme en mantequilla", "Que se te salga un cachete", "Mis andares de pato", "Intercambiar nuestras cabezas", "La Rosalía", "Implantarme tenazas en los pezones", "Usar el pene de batidora", "Tener tentáculos en lugar de brazos", "¡Una vergoña!", "Mandanga de la buena", "Extenderme el pene 10 centímetros para que me mida 15", "La pelandrusca de tu ex", "“CTRL+Z”", "Pitufarte fuerte", "Helados con sabor a potito", "El décimo intento de suicidio", "Ser de género fluido", "Dedos telescópicos", "La pilila", "Restos de mermelada en las ingles", "Invertir con eToro", "Ser de cristal", "Engolosinarme", "Un Gusiluz", "Caliente, muy caliente", "Frío, frío", "Disfrazado de enfermera sexy", "Una fisura anal", "“¡¡¡Una BOOOMBAAA!!!” ♫", "La lluvia dorada", "¡¡¡BATMAN!!!", "eDarling.es", "Piercings genitales", "Lamer algo y decir que es tuyo", "¡Todas las gambas que puedas comer por 4,99!", "Tíos que no vuelven a llamar", "Una mujer con visión espacial", "Un hechizo de una gitana", "Micromachismos", "Mentalidad de tiburón", "Cucarachas en las cachas", "Mi otro yo", "Llamar a los CAZAFANTASMAS", "Fingir mi propio secuestro", "Que se me regenere el rabo, como a las lagartijas", "Orinar sangre", "Ser fea pero muy simpática", "El síndrome del huevo loco", "Compresas usadas", "Ese culito, ÑAM ÑAM", "Volver de entre los muertos", "Herpes en las partes", "Untarse Philadelphia “a las finas hierbas” en el perrete", "Un chimpancé que se mete el dedo en el culo y se lo huele", "Un morenazo guapo", "Tanguitas de serpiente", "La sensibilidad de un hombre y la fuerza de una mujer", "Enamorarse como una idiota", "Un certificado de delitos sexuales comprometido", "Lloviendo hombres", "Millones y millones de ladillas", "Un desgarro vaginal", "Un huevo más alto que otro", "Travestis que dan el pego", "Tirarse un pedo y largarse", "Un prisma irregular ligeramente acipotado", "Un coño muy fino, casi un clítoris", "Unos cuernos con Bluetooth", "Tu coño moreno", "Mis huevos gordos", "Hacerse el muerto para no declarar a Hacienda", "Un huevo duro que huele a pedo de otro", "Un colacaíto fresquito", "Un gacheto-pene", "El buyuyu to’ entero", "Un salto en un charco", "Cabeza de calabaza", "Vestir como un perroflauta", "La universidad de la calle", "¡Ayuso forever!", "Fofito, el payaso muerto", "Do zojo zartone", "Practicar el poliamor", "Cossass nasisss", "Un bailesito con mucho flow", "Un Satisfyer en modo avión", "Mudarme a la fachosfera", "Un bebé-probeta", "Vacaciones para siempre", "La única mujer en un bar de moros", "Gente mayor al volante", "Eau de Pesteapié", "Agua de Astucia", "“Darle a tu cuerpo alegría Macarena…” ♫", "Disparar primero, preguntar después", "Ser pansexual", "Dos pilinguis", "Fofito, el payaso obeso", "Cientos de cuchillas oxidadas", "Una vida parasitaria", "Ser experto en nada", "Mujeres pequeñas en coches grandes", "El gorrocóptero", "Barriguita de desnutrido", "Un gran mentecato", "DODOTIS® para adultos", "Leche paterna recién exprimida", "Por el culo", "Escasos minutos de vida", "Estorbar", "Un cadáver aún caliente", "Fampirrros nasssis", "Ponerte en cuatro", "Demasiado chimichurri", "Abrirse una cuenta familiar en OnlyFans", "Un lagarto viejo", "Porno tentacular en realidad aumentada", "Cuando Luna se pee y se asusta", "Peer a contraviento", "Tremendo pollón", "“¡Yo! ¡El Chapulín Colorado!”", "Gente de VOX, supongo.", "“¡INMORTAN JOE!”", "Mamar de la teta del Estado", "Peerse y toser para disimular", "Estornudar y peerse sin querer", "¡Vaya cuesco!", "Reguetón todo el santo día", "Volverme muy pero que muy looocaaa", "Tu amigo, al que nunca llamas", "Aullidos a la luz de la luna", "O Grande Fornicador", "Una erección mal disimulada", "Rociarlo todo de semen", "La coprofagia", "¡¡¡UN CIPOTE!!!", "El socialismo", "Rifándose una hostia", "La policía del sexo", "Hacer apología del canibalismo", "Sufriendo un poco pero gozándolo mucho", "Ponerle salsón", "La pipita er coño", "Un perfecto mequetrefe", "Estar muy salida", "Que me den por culo", "Algunos restos de heces en la sangre", "Comer rabos a mansalva", "Insultar a mi familia", "El tonto de tu padre", "Mil millones de vergas", "Un abuelo proxeneta", "“Este paaayo”", "Sexo nonagenario", "Dodotis para personas mayores", "Hacer turismo sexual", "Un deterioro cognitivo severo", "Disfunciones en el habla", "Lo que me salga de los huevos", "Por detrás y por delante", "Una vida entre algodones", "Mover las aletillas al compás", "Rossy de Palma", "Una circuncisión que salió mal", "Las pajas, ¿no?", "Diarrea intermitente", "¡Pequeños hijosdeputa!", "Gente irascible, ¡COMO YO!", "Que te diagnostiquen Alzheimer a los catorce", "La momia de Toñi Salazar", "Encuentros sexuales fortuitos", "Ese pez con forma de polla", "Mamarrachos", "Querer ser calvo", "Fantasear con gente muerta", "La tribu de los 12 penes", "Mi madre dando indicaciones", "Masturbarte sin darte cuenta", "Un cierto olor a nabo", "El amigo homófobo que resultó ser gay", "¡Mecha-Hitler!", "Familias gitanas", "Porno gay de enanos barbudos", "Sendos huevos", "Pornhub®", "“FAP, FAP, FAP”", "Una inspección sorpresa de ropa interior", "Gritar \"Allahu Akbar\" en un centro comercial", "Necrofilia", "Usar un consolador de chupete", "¡CIPOTRÓN!", "Predicar la moral con la picha en la mano", "Comer piña para endulzar la leche", "El terraplanismo", "Usar un generoso escote", "Salir con una MILF", "Los 9000 niños que murieron de hambre hoy", "Mi pene blanco privilegiado", "Mi papá, el que se fue de casa cuando yo tenía 7 años", "Manosear menores", "Las personas con “habilidades especiales”", "La pelusa del ombligo", "Un culo bizco", "Tus consejos, que nadie te ha pedido", "Una picha incorrupta", "Subir a Instagram fotos de mi codo como si fuera mi culo", "Edgar Allan Porro", "Peerme si creo que estoy solo", "Tener pensamientos pedófilos de vez en cuando", "Un negro culiao", "Ser puta y pagar el IRPF", "Unas cachitas tan ricas", "Ese chochete, que me lo como", "Alergia al coito", "El mismísimo “higo”", "Bendecirte con mi orina", "Una vagina con astrolabios", "Sodomizar a la gente por mirarme mal", "Aborrecerte", "Con el rabo entre las piernas", "Un sueldo miserable", "Cagarruta", "Tocarme por primera vez", "Una actuación lamentable en la cama", "Tener “el palomo metió en lío”", "Dragon Ball Z para adultos", "Tu muro de Facebook, que no ve nadie", "Peruanas de metro cincuenta", "Tumores que parecen benignos", "Volverme piraaata cuando se pone el sol", "Ser mamporrero de vocación", "Practicar ritos satánicos en el sótano", "Las decenas de cadáveres enterrados en mi jardín", "Hacerle ojitos al vendedor de la ONCE®", "Ser un puto adolescente toda la vida", "No haber madurado, ni pretender hacerlo", "Orinarse en tu cara", "Rodeándome de imbéciles como vosotros", "Ofrecer masajes gratuitos para tener contacto humano", "Una muerte prematura", "Haciendo que el mundo me acepte como soy, un gilipollas", "Yo, como su sumo sacerdote", "Enviar fotopollas a números desconocidos", "Intercambiar favores sexuales por tokens del Fornite", "Un servicio de mierda", "Unos genitales deluxe por estrenar", "Un rastro de semen que conduce al abuelo", "Amarrarte y dominarte", "¡Fumanchú!", "El último hombre blanco hetero vivo", "Durar dos minutos", "Inventarse una vida en Instagram", "Pagar por contenidos gratuitos, como un memo", "Las voces, de nuevo", "Pequeños desperfectos", "Tatuarme estupideces en otros idiomas", "Almóndigas", "Un comentario inocente", "Las 7 bolas de dragón", "Ponerme cerdote", "Decirte guarrerías delante de tus padres", "No, que yo recuerde", "Culo que veo, culo que peto", "Oler a vagina", "Cuando te pegan el “caca”", "Fliparse demasiado", "Saber que lo estás petando", "Zurullos por doquier", "Tu canal de Twitch® con 10 seguidores", "Entrar y salir como un ninja", "¡Un pijote a estribor!", "Despiojar a un extraño", "Ponerme la polla en el hombro y decir que soy el butanero", "Mis cripto-bros", "Tratarse de usted durante el coito", "Una sólida relación basada en un oscuro secreto compartido", "Tartamudear como un jodido imbécil", "Que me des arcadas", "Salir con gente que no me conviene", "“Vale por 10 felaciones”", "La trompa", "Inmigrantes dispuestos a todo", "La maldita cultura “woke”", "Una dominatrix", "Compartir el condón", "Un útero inservible", "Ir a entrenar en tanga y tacones", "Dos tetas como dos cabezas de mongolo", "Pezones como rodajas de mortadela", "Biennn adentro", "Un coaching sexual", "Un cipote teledirigido", "Fingir el embarazo para disimular que estoy gorda", "Hacerse el retrasado para competir en las Paraolimpiadas", "Murciélagos en las partes", "Preocuparse por los suegros", "Una “sorpresa” -XXL", "Tus comentarios picantes", "Cacareando de gusto", "Chupar coquinas", "Una mirada seductora", "Sin tomar precauciones", "Embarazos no deseados", "Cuando la estupidez se volvió contagiosa", "Meterte el dedo en la nariz hasta quedarte en blanco", "Una mujer al volante", "Un ejército de mutantes", "Un meñique excesivamente pequeño", "Despellejarse como una puta serpiente", "Un miarma", "Mi grupo de auto-ayuda", "Nosotros, cuando seamos viejos", "Dejar de ser caucásico", "No tolerar mierdas de nadie", "Un daño cerebral irreparable", "Seguir utilizando memorias USB, como un pringao", "Ligar por Tinder® con tu propia hermana", "Encontrar a tu madre en Tinder®", "DESOKUPATM", "Sangre y semen por todas partes", "“Ganar y ganar y ganar y volver a ganar”", "Una orgía improvisada", "¡Convertirte en una “fokinbestia”!", "Que se te caduquen los condones", "Mis aliades", "Los catalanes con sus mierdas", "La Nación Vasca, joder", "Tragar mucha lefa", "Una exitosa carrera en Xvideos®", "Ese hijo del que nunca nos hablas", "Ese jepeto", "Dos tubos de vaselina", "La pureza racial", "El “ADN-barça”", "Chaladuras mías", "Ser un gañán", "Con libidinosas intenciones", "Machacártela bien", "Una generación de niños educados por Youtube®", "Dejarte el culo como un “bebeeropatos”", "18 patitos de goma", "Contener la eyaculación demasiado tiempo", "¡Qué agua tan fresquita!", "Creerse Sharon Stone en Instinto Básico", "“Po zí”", "Embadurnarse de mantequilla", "Contagiar la homosexualidad", "Entrar virgen y salir puta", "El sexo sólo con fines reproductivos", "Desconectar de todo, aunque sólo sea un instante", "La reproducción entre homosexuales", "Adaptar un Zarapito", "Pies planos", "La misma rutina de siempre", "Dolores menstruales", "Compensar un pobre intelecto con un cuerpo musculado", "Carne fresca", "El equipo olímpico de masturbación sincronizada", "Un huevo colgando y el otro lo mismo", "Soñar que me cago y cagarme de verdad", "Un “fiiistro pecadorrr”", "Dos buenos pitones", "Abusos en la infancia", "La abuela", "Un cuerpo no-heteronormativo", "Morir haciendo lo que te gusta", "Salivilla en el culo", "Morir con la pija en la mano", "Lo que han visto estos ojos…", "25 años en coma", "Una orgía inclusiva", "Un diagnóstico muy pesimista", "Esnifar polvo de hadas del culo de un unicornio", "Comer comida putrefacta", "Una nota de suicidio", "like a thunder", "like a champion", "como un auténtico Pro", "¡Thunder…! ¡Thunder…! ¡ThunderCats!", "Riendo por fuera, pero muriendo por dentro", "Abandonando niños y adoptando perros", "Experimentando primero con bebés", "Sometiendo a la minoría suní", "mutado genéticamente", "Abierto hasta el amanecer", "Colaborando con Al Qaeda", "Superándome día a día", "Agonizando", "Viendo pasar la vida ante mí", "Chorreando sangre", "Marcando tendencias", "Buscando tema", "A punto de caramelo", "Comiendo porquerías del suelo", "Con otros 5 energúmenos", "Forzando la entrada trasera", "Arrastrándote y pidiendo perdón", "En un corto de Nacho Vidal", "Sacando una teta por la ventanilla", "Tu cuñado, el que entiende de todo", "Haciendo burpees hasta vomitar", "En la postura del chancho", "Haciendo lo que le gusta, por una vez", "Engañando a mi mujer con mi suegra", "Repartiendo golosinas a la puerta de un colegio", "Asfixiándose para llegar al orgasmo", "El “chacachá” del tren", "Reconociéndome como su supremo líder", "A calzón quitao", "Silencios incómodos", "Hombres de Alto Valor", "Gente comprometida", "Sentimientos encontrados", "Envidia de pene", "Acabar dentro", "Llegar siempre tarde", "Una denuncia de violación falsa", "El “fútbol” femenino", "Los deportes mixtos", "Las modelos de tallas grandes", "Una mirada que se considera agresión sexual", "Sentirme observada", "Un muñeco-Vudú con tu cara", "La Vida Laboral de un gitano", "Robando “malacatone”", "Unas putillas como nosotras", "“Supervitaminarse y mineralizarse”", "Ser esclavo del sistema", "Siendo mi peor enemigo", "“¡Ándale! ¡Ándale! ¡Arriba! ¡Arriba!”", "Disfunción eréctil", "Volviéndome muy viral en redes", "Catástrofes en el tercer mundo", "“Soldados del amor…” ♫", "Un vestido de novia demasiado provocativo", "Transformarme en lechuga", "Ser un peo y salir flotando", "Flatulencias ectoplásmicas", "Pidiendo perdón y no permiso", "Mi chamán de confianza", "Una buena comida", "De droga hasta las trancas", "“Sola con su espíritu…” ♫", "“Sola con su amor, el mar…”♫", "Convertirme en abejorro y salir zumbando", "El ascenso de la ultraderecha", "Aprender a hacer la fotosíntesis", "Convertirme en un meme", "“Ser un fokin mileurista”", "Una asociación de Pokemons maltratados", "Crotocomo", "Todo el Nabucco", "De sevillanas maneras", "Mujeres pequeñas en grandes coches", "Salma Hayek, a cualquier edad", "La vida perroflauta", "¡Ayuso for president!", "Aguantar tus chapas", "“Plata o plomo”", "La Bomba de Hidrógeno", "“Que tu cuerpo es pa’ darle alegría y cosa buena...” ♫", "¡¡¡DRAKARIS!!!", "Vadar Porkulis", "Un culito precintado", "Hartarme chochos", "Un Satisfyer® con sentimientos", "Fampirros nasis", "Una porno-chacha", "Como el culo de un mandril", "Salma Hayek a la edad que sea", "Un acelerador de cachetes", "Irse de safari por las 3000 viviendas", "Estar a favor de lo bueno y en contra de lo malo", "Un cordial salido", "Un \"fiiistro\" como tú", "\"guiño, guiño\"", "Convertirme en abeja y salir zumbando", "¡¡¡HE-MAN!!!", "La granja de Playmobil", "Cagar pa’ dentro", "Securitas Direct", "Porlagloriadetumadrejalll", "Simular una felación", "El emoticón de la flamenca", "El emoticón de la caquita con ojos", "Zumbándome a todo lo que se mueve", "Un berrinche", "Dejándome caer en el área", "Torontoentero", "Sentirlo muy adentro", "¡NITROGLICERINA!", "¡¡¡FURORRR!!!", "Semen de ballena", "Un cuerpo DANONE", "Un chimpancé que se mete el dedo en el culo y te lo da a oler", "La estupidez humana", "La capacidad de volar", "La grasa abdominal", "Los Ángeles, California", "Un mundo ideal", "Un millón de las antiguas pesetas", "Fiebre, ardor, escalofríos…", "Un gatillazo", "To loco con los cocos", "Colesterol del bueno", "Hacer gárgaras con sangre de 7 vírgenes", "Un wookie espelechando", "Los necios", "Escrotos de animales", "Mi colección de juguetes sexuales de alta tecnología", "Hacer pucheritos", "Un curandero", "Comerse la Nocilla a cucharadas", "Suave como el culito de un bebé", "Gandhi", "El osito de Mimosín", "Una ensalada de Telepizza", "Eduard Punset", "Fabada Litoral", "200gr. de heroína mexicana", "Curar la homosexualidad con la oración", "Un feto", "Que entren a robar a tu casa y violes a los ladrones", "Comportarse como un gilipollas con los niños", "Cagar en la sopa", "Comer hasta vomitar", "Autocanibalismo", "Bond, James Bond", "Practicar el Hara-Kiri en familia", "Desodorante Axe", "Hacerlo por el culo", "Pezones hipnóticos", "Andar como un retrasado", "Condones de sabores", "Nazis", "Despertarse medio desnudo en el parking de un McDonalds", "Ataques de dinosaurios", "Jorge Javier Vázquez", "Ana Rosa Quintana", "Tom Cruise", "Fernando Alonso", "Rafael Nadal Parera", "Esas veces en las que se te mete arena en la vagina", "La tuna", "Monaguillos", "Los judíos", "SIDA", "El colectivo LGTBI", "Los gays", "¿Ornitorrincos?", "Gansos", "Chupar un pirulo", "Bromas sobre el Holocausto en el momento más inoportuno", "La canción de El Tiburón", "Impotencia", "Una tortuga mordiendo la punta de tu pene", "Michael Jackson", "Pedófilos", "El 11-M", "Carne de vaca loca", "El rito de apareamiento del langostino-tigre", "Pelotas", "Esperanza Aguirre", "Buscando que le pierdan el respeto", "Un objeto oblongo alojándose en la cavidad rectal a velocidad de 2m/s", "Amarrado a la puerta de un bar", "Jodido y puesto al sol", "Pelar plátanos", "Tragarse un cactus", "Una torsión de testículos", "María la Portuguesa", "Sardinas en escabeche", "Mi piel canela", "\"Loca con mi tigre…\" ♫", "Marmitaco de atún", "Palomas mensajeras", "Mis secuaces", "Pies descalzos", "mimimimimimi", "Cagar al chiscotazo", "Contagiándole clamidia a toda la comuna", "Cagarte literalmente de miedo", "Peer en botija para que retumbe", "Dar la vara", "Rascándome el chocho", "Todo el potorro", "Sudando la gota gorda", "Sexando pollos", "Jodiendo a todo Cristo viviente", "Queriendo querer", "Rumiando mi venganza", "Descuartizando cadáveres", "Un tieso sevillano", "Llevárselo calentito", "Un muerto", "Un jeque árabe", "Orcos de Moria", "Un arró con habichuelas", "\"Tu cuerpo y el mío llenando el vacío, subiendo y bajando … \"♫", "\"Bailandooooo, bailandoooo …\" ♫", "Renegando de mi fe", "Jurando en arameo", "Diciéndote cochinadas", "Cangrejos de río", "\"A chillipú, apú, apú, aaaaa chilli…\" ♫", "Dale que te pego", "\"Muele que muele, muele que muele...\"♫", "¡Las tropas rebeldes!", "Escoria clon", "Ser John Malkovich", "Siendo muy guay", "Grima", "Los hermanos Dalton", "Una noche de travesura", "Una ramita de romero", "Un diccionario élfico-valyrio", "Con muuucha paciencia", "Abrazar a desconocidos", "La lepra", "Hemoal Forte®", "Dar patadas, codazos y empujones", "Un mono con dos pistolas", "Vaginesil® por un tubo", "Picor escrotal", "Salmonelosis", "Irse cagando por toda la orilla", "Con el mazo dando", "Olor a caca de vaca", "Una larga vida de abstinencia", "Légolas con californianas", "Una hostia con la mano abierta", "¡¡¡KALISSE PARA TODOS!!!", "Vómitos, diarreas y escozor rectal", "Una catástrofe de proporciones bíblicas", "Una banca pública saneada", "Natillas Puleva®", "Un rabo largo", "Un huerto de nabos", "Llevado por la ira y la rabia", "Supurando pus", "Con una mano delante y la otra detrás", "A la flamenca", "Colgando en tus manos", "Hasta los mismísimos cojones", "“esternocleidomastoideo” dicho al revés", "Ácido Acetilsalicílico", "Aprendiendo maneras", "A las buenas de Dios", "Puntillitas, adobos, pijotas, boquerones…", "2 kilos de caballas", "La pesca al engaño con mosca", "2 sargos de medio kilo y una lubina de kilo medio.", "Un maldito coro rociero", "El Teletubby gay", "La velocidad de la luz al cuadrado", "Ni lo sé, ni me importa", "Cambiando de colores según la ocasión", "Dar una de cal y otra de arena", "Corre, brinca y chapotea", "\"Falsedad bien ensayada, estudiado simulacro…\" ♫", "Un frenesí", "¡Montañas de Nesquik!", "Propaganda homosexual", "Todos los días de tu vida", "La Lirio y yo", "Con nocturnidad y alevosía", "Frivolidad, hedonismo, egolatría…", "\"Los campanilleros por la madrugá…\" ♫", "Muchísima sabrosura", "La gracia y el salero", "La distancia de la Tierra a la Luna", "Un futuro próximo", "19 días y 500 noches", "La Bienpagá", "Un cuarto oscuro", "Una paguita de la Junta", "Una polla como una olla", "En cuclillas", "Dando fuerte contra el culo", "don Felipe de Borbón y Grecia", "El perro de Roque", "La casa de Pepito", "¡Los diminutos!", "¡¡¡GODZILLA!!!", "Silbando al trabajar", "Tomar malas decisiones en el último momento", "Arance la Ballena", "Cagarme pensando que era sólo un pedo", "Sexo en la playa", "El conejito de Duracel®", "Mis gatcheto brazos", "Decir la verdad, toda la verdad y nada más que la verdad", "\"será perche ti amo\"", "te como to´el chumino", "Plinio el Viejo", "Plinio el Joven", "Problemas durante el embarazo", "Mono de ti", "Por la gracia de Dios", "Sin oficio ni beneficio", "la Rendición de Breda", "El Concilio de Trento", "Tu bacalao con papas", "El Frigopié", "Fuego amigo", "Olor a viejos", "La brisa del mar, el rumor de las olas", "Mirando a la Meca", "Cogido por los huevos", "Atado de pies y manos", "Estornudar y que te salgan espaguetis por la nariz", "Intercambiar comentarios sarcásticos"]}, "beas": {"name": "Beas", "questions": [{"text": "Por San Bartolomé, es tradición en Beas __________ en la plaza.", "pick": 1}, {"text": "A Pepe le gusta __________ en el huerto, pero Clarines prefiere __________.", "pick": 2}, {"text": "¿Qué se trajeron Pepe y Clarines de su último viaje a Tailandia? __________.", "pick": 1}, {"text": "¿__________? Arza pilili…", "pick": 1}, {"text": "Un buen beasino siempre tiene ganas de __________.", "pick": 1}, {"text": "Beas no es __________, pero se le parece.", "pick": 1}, {"text": "Por 25 céntimos, cosas que hacer en Beas un domingo: __________.", "pick": 1}, {"text": "Beas era un pueblo tranquilo, hasta que se puso de moda __________.", "pick": 1}, {"text": "Nuestra excursión a los Molinos se vio arruinada por __________.", "pick": 1}, {"text": "El último Fin de Año Níscalo se pasó la noche __________ por miedo a __________.", "pick": 2}, {"text": "Por Clarines, me gusta levantarme temprano y __________ en la ermita.", "pick": 1}, {"text": "En Candón todos los años se saca __________ en procesión.", "pick": 1}, {"text": "Para ganar las elecciones, el alcalde de Beas prometió __________ gratis para todos.", "pick": 1}, {"text": "El cura de Beas ha estado pidiendo __________ puerta por puerta.", "pick": 1}, {"text": "En lugar de vacas, este año se soltarán __________ por la calle.", "pick": 1}, {"text": "Disco-pub “__________”, tu nuevo garito de moda en Beas.", "pick": 1}, {"text": "En “El Olivo”, el menú del día te incluye __________.", "pick": 1}, {"text": "En Clarines, mientras las mujeres bailan, a los hombres les gusta __________.", "pick": 1}, {"text": "Un buen beasino sólo le teme a __________.", "pick": 1}, {"text": "Níscalo siempre será recordado por __________.", "pick": 1}, {"text": "En el último dragado de la Ría se encontraron restos de __________.", "pick": 1}], "answers": ["Latita Rosamari", "Cahlito-hijo", "La Glorrr", "Er pimo Pablo", "Er pimo Chechu", "La Carmeli", "Los calabacines de Bartolomé", "Er Manué", "El viejo Níscalo", "Una cesta de productos Olibeas", "Las torrijas de Carmeli", "El puto gordo del sexto", "Una choza en Clarines", "La vaca del aguardiente", "El “Buhíto”", "La calle Ancha a las tres de la tarde", "“Cogiendo coquinas” en Rompeculos.", "Trigueros city", "La ermita de los Clarines", "La Fuente la Corcha", "El Pino Gordo", "Pelo de Misi", "El acondicionador que usa Níscalo", "“Arza pilili…”", "“¡¡¡GUSALINA!!!”", "San Bartolomé", "Caminito de Candón"]}};
+
+const state = {
+  decks: JSON.parse(JSON.stringify(EMBEDDED_DECKS)),
+  selectedDeckKeys: Object.keys(EMBEDDED_DECKS),
+  round: 1,
+  targetScore: 7,
+  zarIndex: 0,
+  phase: 'playing', // 'playing' | 'judging' | 'discard' | 'gameover'
+  players: [
+    { id: 'you', name: 'Tú', isBot: false, score: 0, hand: [] },
+    { id: 'bot1', name: 'Sofía', isBot: true, score: 0, hand: [] },
+    { id: 'bot2', name: 'Mateo', isBot: true, score: 0, hand: [] },
+    { id: 'bot3', name: 'Vera', isBot: true, score: 0, hand: [] },
+  ],
+  blackPool: [],
+  whitePool: [],
+  currentBlack: null,
+  selectedHandIndices: [],
+  submissions: [],
+  winnerId: null,
+  discardDone: false,
+  discardSelectedIndex: null,
+};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function rebuildPools() {
+  const keys = state.selectedDeckKeys.length ? state.selectedDeckKeys : Object.keys(state.decks);
+  let q = [], a = [];
+  keys.forEach(k => {
+    const d = state.decks[k];
+    if (d) {
+      q = q.concat(d.questions || []);
+      a = a.concat(d.answers || []);
+    }
+  });
+  state.blackPool = shuffle(q);
+  state.whitePool = shuffle(a);
+}
+
+function drawWhite(n) {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    if (state.whitePool.length === 0) rebuildPools();
+    out.push(state.whitePool.pop() || 'Carta comodín');
+  }
+  return out;
+}
+
+function drawBlack() {
+  if (state.blackPool.length === 0) rebuildPools();
+  return state.blackPool.pop() || { text: 'La ronda termina por _________.', pick: 1 };
+}
+
+function startNewGame() {
+  rebuildPools();
+  state.round = 1;
+  state.zarIndex = 0;
+  state.winnerId = null;
+  state.players.forEach(p => {
+    p.score = 0;
+    p.hand = drawWhite(HAND_SIZE);
+  });
+  startRound();
+}
+
+function startRound() {
+  state.phase = 'playing';
+  state.selectedHandIndices = [];
+  state.submissions = [];
+  state.winnerId = null;
+  state.discardDone = false;
+  state.discardSelectedIndex = null;
+  state.currentBlack = drawBlack();
+
+  const zar = state.players[state.zarIndex];
+  state.players.forEach((p, idx) => {
+    if (p.isBot && idx !== state.zarIndex) {
+      const need = Math.min(state.currentBlack.pick || 1, p.hand.length);
+      const chosen = shuffle([...Array(p.hand.length).keys()]).slice(0, need).sort((a,b)=>b-a);
+      const cards = [];
+      chosen.forEach(ci => {
+        cards.unshift(p.hand[ci]);
+        p.hand.splice(ci, 1);
+      });
+      p.hand.push(...drawWhite(Math.max(0, HAND_SIZE - p.hand.length)));
+      state.submissions.push({ playerId: p.id, playerName: p.name, cards });
+    }
+  });
+
+  if (!zar.isBot) {
+    state.phase = 'judging';
+    state.submissions = shuffle(state.submissions);
+    updateStatus('Eres el Zar: toca la combinación ganadora en mesa.');
+  } else {
+    updateStatus('Elige ' + (state.currentBlack.pick || 1) + ' carta(s) para el Zar ' + zar.name + '.');
+  }
+  render();
+}
+
+function updateStatus(msg) {
+  document.getElementById('statusBanner').textContent = msg;
+}
+
+function submitHumanCards() {
+  const you = state.players[0];
+  const need = state.currentBlack.pick || 1;
+  if (state.selectedHandIndices.length !== need) return;
+
+  const sorted = state.selectedHandIndices.slice().sort((a,b)=>b-a);
+  const cards = [];
+  sorted.forEach(idx => {
+    cards.unshift(you.hand[idx]);
+    you.hand.splice(idx, 1);
+  });
+  you.hand.push(...drawWhite(Math.max(0, HAND_SIZE - you.hand.length)));
+  state.submissions.push({ playerId: you.id, playerName: you.name, cards });
+  state.selectedHandIndices = [];
+
+  state.submissions = shuffle(state.submissions);
+  const winSub = state.submissions[Math.floor(Math.random() * state.submissions.length)];
+  declareWinner(winSub.playerId);
+}
+
+function declareWinner(winnerId) {
+  state.winnerId = winnerId;
+  const winner = state.players.find(p => p.id === winnerId);
+  if (winner) winner.score += 1;
+
+  if (winner && winner.score >= state.targetScore) {
+    state.phase = 'gameover';
+    updateStatus('🏆 ¡' + winner.name + ' ganó la partida con ' + winner.score + ' pts!');
+  } else if (winnerId !== 'you') {
+    state.phase = 'discard';
+    updateStatus('Ganó ' + (winner ? winner.name : 'alguien') + '. Puedes descartar 1 carta extra o pasar.');
+  } else {
+    state.phase = 'judging';
+    updateStatus('¡Ganaste la ronda! Pulsa "Siguiente ronda".');
+  }
+  render();
+}
+
+function advanceRound() {
+  state.round += 1;
+  state.zarIndex = (state.zarIndex + 1) % state.players.length;
+  startRound();
+}
+
+function renderDecks() {
+  const wrap = document.getElementById('deckChips');
+  wrap.innerHTML = '';
+  Object.entries(state.decks).forEach(([key, d]) => {
+    const active = state.selectedDeckKeys.includes(key);
+    const el = document.createElement('div');
+    el.className = 'deck-chip' + (active ? ' active' : '');
+    el.innerHTML = `<div class="name">${d.name.replace(' (FN)','')}</div><div class="cnt">${(d.questions||[]).length}P / ${(d.answers||[]).length}R</div>`;
+    el.onclick = () => {
+      if (active && state.selectedDeckKeys.length === 1) return;
+      if (active) state.selectedDeckKeys = state.selectedDeckKeys.filter(k => k !== key);
+      else state.selectedDeckKeys.push(key);
+      rebuildPools();
+      renderDecks();
+    };
+    wrap.appendChild(el);
+  });
+}
+
+function renderScores() {
+  const strip = document.getElementById('scoresStrip');
+  strip.innerHTML = '';
+  state.players.forEach((p, idx) => {
+    const chip = document.createElement('div');
+    const isZar = idx === state.zarIndex;
+    const isWin = p.id === state.winnerId;
+    chip.className = 'score-chip' + (isZar ? ' zar' : '') + (isWin ? ' win' : '');
+    chip.textContent = `${p.name} ${isZar ? '👑' : ''} · ${p.score}`;
+    strip.appendChild(chip);
+  });
+}
+
+function renderSubmissions() {
+  const grid = document.getElementById('submissionsGrid');
+  grid.innerHTML = '';
+  document.getElementById('subCount').textContent = `${state.submissions.length}/${state.players.length - 1}`;
+
+  const canJudge = state.phase === 'judging' && state.zarIndex === 0 && !state.winnerId;
+  state.submissions.forEach((sub, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    const isWin = sub.playerId === state.winnerId;
+    card.className = 'white-card' + (isWin ? ' winner-card' : '');
+    card.innerHTML = `
+      <div class="card-body">${sub.cards.join(' · ')}</div>
+      <div class="card-foot">
+        <span>${state.winnerId ? sub.playerName : '#' + (i + 1)}</span>
+        <span>${isWin ? '🏆' : ''}</span>
+      </div>
+    `;
+    if (canJudge) card.onclick = () => declareWinner(sub.playerId);
+    grid.appendChild(card);
+  });
+
+  const btnNext = document.getElementById('btnNextRound');
+  const showNext = (state.phase === 'judging' && state.winnerId) || state.phase === 'gameover';
+  btnNext.classList.toggle('hidden', !showNext);
+  btnNext.textContent = state.phase === 'gameover' ? 'Nueva partida' : 'Siguiente ronda';
+}
+
+function renderHand() {
+  const you = state.players[0];
+  const grid = document.getElementById('handGrid');
+  grid.innerHTML = '';
+  document.getElementById('handCount').textContent = you.hand.length;
+
+  const need = state.currentBlack ? (state.currentBlack.pick || 1) : 1;
+  const isPlaying = state.phase === 'playing' && state.zarIndex !== 0;
+  const isDiscarding = state.phase === 'discard' && !state.discardDone;
+
+  document.getElementById('discardBanner').classList.toggle('hidden', !isDiscarding);
+
+  you.hand.forEach((text, idx) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    const sel = isPlaying && state.selectedHandIndices.includes(idx);
+    const disc = isDiscarding && state.discardSelectedIndex === idx;
+    card.className = 'white-card' + (sel ? ' selected' : '') + (disc ? ' discard-target' : '');
+    card.innerHTML = `
+      <div class="card-body">${text}</div>
+      <div class="card-foot">
+        <span>#${idx + 1}</span>
+        <span>${sel ? 'Elegida' : disc ? 'Descartar' : ''}</span>
+      </div>
+    `;
+    card.onclick = () => {
+      if (isPlaying) {
+        if (state.selectedHandIndices.includes(idx)) {
+          state.selectedHandIndices = state.selectedHandIndices.filter(x => x !== idx);
+        } else if (need === 1) {
+          state.selectedHandIndices = [idx];
+        } else if (state.selectedHandIndices.length < need) {
+          state.selectedHandIndices.push(idx);
+        }
+        renderHand();
+      } else if (isDiscarding) {
+        state.discardSelectedIndex = state.discardSelectedIndex === idx ? null : idx;
+        document.getElementById('btnConfirmDiscard').disabled = state.discardSelectedIndex === null;
+        renderHand();
+      }
+    };
+    grid.appendChild(card);
+  });
+
+  const btnSubmit = document.getElementById('btnSubmitHand');
+  btnSubmit.disabled = !(isPlaying && state.selectedHandIndices.length === need);
+  btnSubmit.textContent = `Enviar (${state.selectedHandIndices.length}/${need})`;
+  document.getElementById('stickyInfo').textContent = isDiscarding
+    ? 'Descarte extra opcional'
+    : (state.zarIndex === 0 ? 'Eres el Zar' : `Mano: ${you.hand.length}/${HAND_SIZE}`);
+}
+
+function render() {
+  document.getElementById('roundNum').textContent = state.round;
+  const pick = state.currentBlack ? (state.currentBlack.pick || 1) : 1;
+  document.getElementById('blackCardText').textContent = state.currentBlack ? state.currentBlack.text : '';
+  document.getElementById('pickBadge').textContent = `Elige ${pick}`;
+  renderDecks();
+  renderScores();
+  renderSubmissions();
+  renderHand();
+}
+
+document.getElementById('btnToggleMenu').onclick = () => {
+  document.getElementById('menuDrawer').classList.toggle('hidden');
+};
+document.getElementById('btnNewGame').onclick = startNewGame;
+document.getElementById('btnSubmitHand').onclick = submitHumanCards;
+document.getElementById('btnNextRound').onclick = () => {
+  if (state.phase === 'gameover') startNewGame();
+  else advanceRound();
+};
+document.getElementById('btnConfirmDiscard').onclick = () => {
+  const you = state.players[0];
+  if (state.discardSelectedIndex === null) return;
+  you.hand.splice(state.discardSelectedIndex, 1);
+  you.hand.push(...drawWhite(Math.max(0, HAND_SIZE - you.hand.length)));
+  state.discardDone = true;
+  state.discardSelectedIndex = null;
+  advanceRound();
+};
+document.getElementById('btnSkipDiscard').onclick = () => {
+  state.discardDone = true;
+  advanceRound();
+};
+document.getElementById('excelInput').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, { type: 'array' });
+  const qSheet = wb.Sheets['Preguntas'] || wb.Sheets[wb.SheetNames[0]];
+  const aSheet = wb.Sheets['Respuestas'] || wb.Sheets[wb.SheetNames[1]];
+  const questions = (qSheet ? XLSX.utils.sheet_to_json(qSheet) : []).map(r => ({
+    text: String(r.Texto || r.texto || '').trim(),
+    pick: Number(r['Respuestas necesarias'] || r.pick || 1) || 1
+  })).filter(x => x.text);
+  const answers = (aSheet ? XLSX.utils.sheet_to_json(aSheet) : []).map(r => String(r.Texto || r.texto || '').trim()).filter(Boolean);
+  const key = 'custom_' + Date.now();
+  state.decks[key] = { name: file.name.replace(/\.[^.]+$/, ''), questions, answers };
+  state.selectedDeckKeys.push(key);
+  rebuildPools();
+  renderDecks();
+  updateStatus('Importado "' + file.name + '".');
+});
+
+window.addEventListener('error', (ev) => {
+  const b = document.getElementById('statusBanner');
+  if (b) b.textContent = 'Error JS: ' + ev.message;
+});
+
+startNewGame();
+</script>
+</body>
+</html>
