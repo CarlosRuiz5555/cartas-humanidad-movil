@@ -286,6 +286,11 @@
 
       <div id="black-card" class="black-card"></div>
 
+      <div id="czar-waiting" class="card-panel hidden" style="align-items:center;text-align:center;">
+        <p id="czar-waiting-text" style="margin:0;color:var(--muted);">Los bots ya han enviado sus cartas.</p>
+        <button id="btn-start-reading" class="primary" type="button">Leer cartas a pantalla completa</button>
+      </div>
+
       <div id="playing-area" style="display:flex;flex-direction:column;gap:12px;">
         <div class="status-bar">
           <span id="pick-hint">Selecciona 1 carta</span>
@@ -352,7 +357,7 @@
     };
 
     const state = {
-      phase: 'lobby', // 'lobby' | 'playing' | 'reading' | 'judging' | 'round_over'
+      phase: 'lobby',
       config: { name: 'Tú', bots: 3, pointsToWin: 7, handSize: 8, packs: ['base', 'fiesta'] },
       customDeck: { black: [], white: [] },
       players: [],
@@ -490,7 +495,6 @@
       state.roundWinner = null;
       state.phase = 'playing';
 
-      // Bots envían automáticamente
       const czar = state.players[state.czarIndex];
       state.players.forEach((p) => {
         if (p.id === czar.id || !p.isBot) return;
@@ -549,7 +553,6 @@
       const human = state.players[0];
       const humanIsCzar = czar.id === human.id;
 
-      // Marcador
       $('scoreboard').innerHTML = state.players
         .map(
           (p) =>
@@ -563,6 +566,10 @@
 
       const showPlaying = state.phase === 'playing' && !humanIsCzar;
       $('playing-area').classList.toggle('hidden', !showPlaying);
+      $('czar-waiting').classList.toggle('hidden', !(state.phase === 'playing' && humanIsCzar));
+      if (state.phase === 'playing' && humanIsCzar) {
+        $('czar-waiting-text').textContent = `${state.submissions.length} bots han enviado sus cartas.`;
+      }
 
       if (showPlaying) {
         const needed = state.currentBlack.pick;
@@ -641,6 +648,11 @@
       human.hand = human.hand.filter((_, i) => !state.selectedIndices.includes(i));
       human.hand.push(...drawWhite(state.config.handSize - human.hand.length));
       state.selectedIndices = [];
+      enterReadingPhase();
+    });
+
+    $('btn-start-reading').addEventListener('click', () => {
+      if (!state.submissions.length) return;
       enterReadingPhase();
     });
 
