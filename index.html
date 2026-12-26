@@ -3,185 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#111111" />
-  <title>Cartas contra la Humanidad — Móvil</title>
+  <meta name="theme-color" content="#060606" />
+  <title>Cartas contra la Humanidad</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #0f0f11;
-      --surface: #1a1b1f;
-      --surface-2: #24262c;
-      --text: #f5f5f7;
-      --muted: #a1a5b0;
+      --black: #060606;
+      --white: #ffffff;
+      --ink: #0a0a0a;
+      --paper: #f7f7f5;
+      --line: #181818;
+      --muted: #6b6b6b;
       --accent: #f5c518;
-      --accent-soft: rgba(245, 197, 24, 0.16);
-      --danger: #e5484d;
-      --ok: #30a46c;
-      --radius: 14px;
+      --ok: #1f7a4c;
+      --card-r: 10px;
+      --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: var(--font);
+      background: var(--black);
+      color: var(--white);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
     .hidden { display: none !important; }
 
-    /* Cabecera */
+    /* Cabecera tipo caja */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 15, 17, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #2a2d35;
-      padding: 12px 16px;
+      background: var(--black);
+      border-bottom: 1px solid #262626;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; }
-    .brand span { background: var(--text); color: var(--bg); padding: 3px 7px; border-radius: 6px; font-size: 0.85rem; }
-    .header-actions { display: flex; gap: 8px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      background: var(--white);
+      color: var(--black);
+      padding: 4px 7px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .header-phase { color: #b5b5b5; font-weight: 500; font-size: 0.85rem; }
+    .header-actions { display: flex; gap: 6px; }
 
     button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
+      font-family: var(--font);
+      border: 1px solid #3a3a3a;
+      border-radius: 6px;
+      padding: 8px 12px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      background: var(--surface-2);
-      color: var(--text);
+      background: var(--black);
+      color: var(--white);
     }
-    button.primary { background: var(--accent); color: #111; }
-    button.ghost { background: transparent; border: 1px solid #343842; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    button.accent {
+      background: var(--accent);
+      color: var(--black);
+      border-color: var(--accent);
+    }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
 
     main {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 14px 32px;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    /* Lobby */
-    .card-panel {
-      background: var(--surface);
-      border: 1px solid #2a2d35;
-      border-radius: var(--radius);
-      padding: 18px;
+    /* Lobby estilo caja física */
+    .box-panel {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: var(--card-r);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+    .box-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .box-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #333; }
     input, select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid #363a45;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 1rem;
+      font-family: var(--font);
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
     }
     .packs { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid #363a45;
-      font-size: 0.88rem;
-      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 4px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      font-size: 0.82rem;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+    }
+    .box-panel button.primary {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+      padding: 13px 16px;
+      font-size: 0.98rem;
     }
 
-    /* Mesa */
+    /* Marcador sobrio */
     .scoreboard {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
     .score-pill {
-      background: var(--surface);
-      border: 1px solid #2b2e37;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      border: 1px solid #3a3a3a;
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
       white-space: nowrap;
+      color: #d4d4d4;
     }
-    .score-pill.czar { border-color: var(--accent); background: var(--accent-soft); }
-
-    .black-card {
-      background: #09090b;
-      border: 1px solid #333742;
-      border-radius: var(--radius);
-      padding: 22px;
-      font-size: clamp(1.2rem, 3.8vw, 1.65rem);
-      line-height: 1.4;
+    .score-pill.czar {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
       font-weight: 700;
     }
+
     .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      color: #b5b5b5;
     }
 
-    /* Mano */
+    /* Carta negra física */
+    .black-card {
+      background: var(--black);
+      color: var(--white);
+      border: 1.5px solid #444;
+      border-radius: var(--card-r);
+      padding: 22px 20px 18px;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+    .black-card-text {
+      font-size: clamp(1.25rem, 3.8vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .card-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* Aviso Zar */
+    .czar-box {
+      border: 1.5px dashed #555;
+      border-radius: var(--card-r);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      background: #111;
+    }
+
+    /* Mano de cartas blancas */
     .hand-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
       gap: 10px;
     }
     .white-card {
-      background: #f4f4f6;
-      color: #111;
-      border-radius: 12px;
-      padding: 14px;
-      min-height: 112px;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: var(--card-r);
+      padding: 14px 13px 12px;
+      min-height: 168px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      border: 3px solid transparent;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .white-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .white-card .pick-badge { font-size: 0.78rem; color: #555; font-weight: 700; }
+    .white-card:hover { transform: translateY(-2px); }
+    .white-card.selected {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent), 0 12px 22px rgba(0, 0, 0, 0.55);
+    }
+    .white-card-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .white-card .card-footer { margin-top: 12px; color: #333; opacity: 0.85; }
 
     /* Juzgar */
     .submissions-list { display: flex; flex-direction: column; gap: 10px; }
     .submission-item {
-      background: var(--surface);
-      border: 1px solid #2d313b;
-      border-radius: 12px;
-      padding: 14px;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: var(--card-r);
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .submission-item.winner { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
     .submission-cards { display: flex; flex-wrap: wrap; gap: 8px; }
     .mini-white {
-      background: #f4f4f6;
-      color: #111;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      max-width: 240px;
     }
 
     /* Lectura a pantalla completa */
@@ -189,69 +291,88 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: #09090b;
-      color: #fff;
+      background: var(--black);
+      color: var(--white);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 24px 20px 28px;
-      gap: 20px;
+      padding: 20px 16px 26px;
+      gap: 16px;
     }
     .reading-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: #a8a8a8;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .reading-stage {
+      margin: auto 0;
+      width: 100%;
+      max-width: 680px;
+      align-self: center;
+      background: var(--black);
+      border: 2px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 28px 24px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
     }
     .reading-card {
-      margin: auto 0;
-      font-size: clamp(1.45rem, 5vw, 2.5rem);
-      line-height: 1.45;
+      font-size: clamp(1.5rem, 5vw, 2.55rem);
+      line-height: 1.24;
       font-weight: 700;
-      max-width: 820px;
-      width: 100%;
-      align-self: center;
+      letter-spacing: -0.025em;
     }
     .filled-slot {
-      display: inline-block;
-      padding: 1px 10px;
-      margin: 0 2px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      border-bottom: 3px solid var(--accent);
-      color: #ffe885;
+      display: inline;
+      padding: 0 6px;
+      background: var(--white);
+      color: var(--black);
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
-    .reading-actions {
-      display: flex;
-      justify-content: center;
-    }
+    .reading-actions { display: flex; justify-content: center; }
     .reading-actions button {
       width: 100%;
-      max-width: 420px;
-      padding: 16px 20px;
-      font-size: 1.05rem;
+      max-width: 480px;
+      padding: 15px 20px;
+      font-size: 1rem;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><span>C·H</span> <span id="header-phase" style="background:none;color:var(--muted);padding:0;">Lobby</span></div>
+    <div class="brand">
+      <span class="brand-mark">C·H</span>
+      <span id="header-phase" class="header-phase">Lobby</span>
+    </div>
     <div class="header-actions">
-      <button id="btn-open-lobby" class="ghost" type="button">Configuración</button>
-      <button id="btn-quick-restart" class="ghost" type="button">Reiniciar</button>
+      <button id="btn-open-lobby" type="button">Configuración</button>
+      <button id="btn-quick-restart" type="button">Reiniciar</button>
     </div>
   </header>
 
   <main>
-    <!-- LOBBY / PANTALLA DE INICIO -->
-    <section id="lobby-screen" class="card-panel">
-      <h2 style="margin:0;">Configurar partida</h2>
+    <!-- LOBBY -->
+    <section id="lobby-screen" class="box-panel">
+      <div>
+        <h2 class="box-title">Cartas contra la Humanidad</h2>
+        <p class="box-sub">Configura la mesa, los mazos y los puntos antes de repartir.</p>
+      </div>
+
       <div class="grid-2">
         <label>Tu nombre
           <input id="cfg-name" type="text" value="Tú" maxlength="20" />
         </label>
-        <label>Número de bots
+        <label>Bots
           <input id="cfg-bots" type="number" min="1" max="6" value="3" />
         </label>
         <label>Puntos para ganar
@@ -263,19 +384,19 @@
       </div>
 
       <div>
-        <div style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;">Mazos activos</div>
+        <label style="margin-bottom:6px;">Mazos activos</label>
         <div class="packs" id="pack-list"></div>
       </div>
 
-      <label>Importar mazo propio (Excel .xlsx/.xls o CSV)
+      <label>Importar mazo (.xlsx, .xls o .csv)
         <input id="cfg-excel" type="file" accept=".xlsx,.xls,.csv" />
       </label>
-      <div id="custom-deck-status" style="font-size:0.85rem;color:var(--muted);">Sin mazo externo cargado.</div>
+      <div id="custom-deck-status" style="font-size:0.82rem;color:var(--muted);">Sin mazo externo cargado.</div>
 
       <button id="btn-start-match" class="primary" type="button">Empezar partida</button>
     </section>
 
-    <!-- PANTALLA DE JUEGO -->
+    <!-- JUEGO -->
     <section id="game-screen" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div id="scoreboard" class="scoreboard"></div>
 
@@ -284,14 +405,20 @@
         <span id="role-info"></span>
       </div>
 
-      <div id="black-card" class="black-card"></div>
-
-      <div id="czar-waiting" class="card-panel hidden" style="align-items:center;text-align:center;">
-        <p id="czar-waiting-text" style="margin:0;color:var(--muted);">Los bots ya han enviado sus cartas.</p>
-        <button id="btn-start-reading" class="primary" type="button">Leer cartas a pantalla completa</button>
+      <div class="black-card">
+        <div id="black-card" class="black-card-text"></div>
+        <div class="card-footer">
+          <span>C·H</span>
+          <span id="black-pick-label">ROBAR 1</span>
+        </div>
       </div>
 
-      <div id="playing-area" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="czar-waiting" class="czar-box hidden">
+        <p id="czar-waiting-text" style="margin:0;color:#d4d4d4;font-size:0.94rem;">Los bots ya han enviado sus cartas.</p>
+        <button id="btn-start-reading" class="accent" type="button">Leer cartas a pantalla completa</button>
+      </div>
+
+      <div id="playing-area" style="display:flex;flex-direction:column;gap:10px;">
         <div class="status-bar">
           <span id="pick-hint">Selecciona 1 carta</span>
           <button id="btn-submit-cards" class="primary" type="button" disabled>Enviar carta</button>
@@ -299,32 +426,38 @@
         <div id="hand-grid" class="hand-grid"></div>
       </div>
 
-      <div id="judging-area" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div id="judging-area" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
         <div class="status-bar">
           <span>El Zar elige la respuesta ganadora</span>
         </div>
         <div id="submissions-list" class="submissions-list"></div>
       </div>
 
-      <div id="winner-banner" class="card-panel hidden">
-        <h3 id="winner-text" style="margin:0;"></h3>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div id="winner-banner" class="box-panel hidden">
+        <h3 id="winner-text" class="box-title" style="font-size:1.15rem;"></h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button id="btn-next-round" class="primary" type="button">Siguiente ronda</button>
-          <button id="btn-back-lobby" class="ghost" type="button">Volver al lobby</button>
+          <button id="btn-back-lobby" type="button">Volver al lobby</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- LECTURA DRAMÁTICA A PANTALLA COMPLETA -->
+  <!-- LECTURA A PANTALLA COMPLETA -->
   <div id="reading-overlay" class="reading-overlay hidden" aria-live="polite">
     <div class="reading-top">
       <span>Lectura del Zar</span>
       <span id="reading-counter">1 / 3</span>
     </div>
-    <div id="reading-card-text" class="reading-card"></div>
+    <div class="reading-stage">
+      <div id="reading-card-text" class="reading-card"></div>
+      <div class="card-footer">
+        <span>C·H</span>
+        <span id="reading-pick-label">COMBINACIÓN</span>
+      </div>
+    </div>
     <div class="reading-actions">
-      <button id="btn-next-reading" class="primary" type="button">Siguiente</button>
+      <button id="btn-next-reading" class="accent" type="button">Siguiente</button>
     </div>
   </div>
 
@@ -454,9 +587,7 @@
     function drawWhite(count) {
       const out = [];
       while (out.length < count) {
-        if (!state.whiteDeck.length) {
-          buildDecks();
-        }
+        if (!state.whiteDeck.length) buildDecks();
         out.push(state.whiteDeck.pop());
       }
       return out;
@@ -514,8 +645,8 @@
         return `<span class="filled-slot">${escapeHtml(ans)}</span>`;
       });
       if (idx > 0) return filled;
-      const joined = answers.map((a) => `<span class="filled-slot">${escapeHtml(a)}</span>`).join(' ');
-      return `${escapeHtml(blackText)}<br><span style="font-size:0.75em;opacity:0.9;">${joined}</span>`;
+      const joined = answers.map((a) => `<span class="filled-slot">${escapeHtml(a)}</span>`).join(' · ');
+      return `${escapeHtml(blackText)}<br><span style="font-size:0.75em;margin-top:12px;display:inline-block;">${joined}</span>`;
     }
 
     function enterReadingPhase() {
@@ -535,6 +666,7 @@
       const total = state.submissions.length;
       const current = state.submissions[state.readingIndex];
       $('reading-counter').textContent = `${state.readingIndex + 1} / ${total}`;
+      $('reading-pick-label').textContent = `ROBAR ${state.currentBlack.pick}`;
       $('reading-card-text').innerHTML = renderFilledBlackCard(state.currentBlack.text, current.cards);
       $('btn-next-reading').textContent =
         state.readingIndex + 1 < total ? 'Siguiente respuesta' : 'Ver todas para elegir';
@@ -556,13 +688,14 @@
       $('scoreboard').innerHTML = state.players
         .map(
           (p) =>
-            `<div class="score-pill ${p.id === czar.id ? 'czar' : ''}">${escapeHtml(p.name)}: <strong>${p.score}</strong>/${state.config.pointsToWin}${p.id === czar.id ? ' · Zar' : ''}</div>`
+            `<div class="score-pill ${p.id === czar.id ? 'czar' : ''}">${escapeHtml(p.name)} · ${p.score}/${state.config.pointsToWin}${p.id === czar.id ? ' · ZAR' : ''}</div>`
         )
         .join('');
 
-      $('round-info').textContent = `Ronda ${state.round} · Robar ${state.currentBlack.pick}`;
+      $('round-info').textContent = `Ronda ${state.round}`;
       $('role-info').textContent = humanIsCzar ? 'Eres el Zar' : `Zar: ${czar.name}`;
       $('black-card').textContent = state.currentBlack.text;
+      $('black-pick-label').textContent = `ROBAR ${state.currentBlack.pick}`;
 
       const showPlaying = state.phase === 'playing' && !humanIsCzar;
       $('playing-area').classList.toggle('hidden', !showPlaying);
@@ -579,8 +712,8 @@
           .map((card, i) => {
             const sel = state.selectedIndices.includes(i);
             return `<button type="button" class="white-card ${sel ? 'selected' : ''}" data-idx="${i}">
-              <span>${escapeHtml(card)}</span>
-              <span class="pick-badge">${sel ? 'Seleccionada' : 'Carta blanca'}</span>
+              <span class="white-card-text">${escapeHtml(card)}</span>
+              <span class="card-footer"><span>C·H</span><span>${sel ? 'LISTA' : ''}</span></span>
             </button>`;
           })
           .join('');
@@ -605,12 +738,12 @@
           .map((sub, i) => {
             const canPick = state.phase === 'judging' && humanIsCzar;
             const isWinner = state.roundWinner?.playerId === sub.playerId;
-            return `<div class="submission-item" style="${isWinner ? 'border-color:var(--ok);' : ''}">
+            return `<div class="submission-item ${isWinner ? 'winner' : ''}">
               <div class="submission-cards">
                 ${sub.cards.map((c) => `<span class="mini-white">${escapeHtml(c)}</span>`).join('')}
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:0.85rem;color:var(--muted);">${isWinner ? `Ganadora · ${escapeHtml(sub.playerName)}` : `Respuesta #${i + 1}`}</span>
+                <span style="font-size:0.82rem;color:#b5b5b5;">${isWinner ? `Ganadora · ${escapeHtml(sub.playerName)}` : `Respuesta #${i + 1}`}</span>
                 ${canPick ? `<button type="button" class="primary btn-pick-winner" data-sub="${i}">Elegir ganadora</button>` : ''}
               </div>
             </div>`;
@@ -667,25 +800,12 @@
     });
 
     $('btn-start-match').addEventListener('click', startMatch);
-    $('btn-open-lobby').addEventListener('click', () => {
-      state.phase = 'lobby';
-      render();
-    });
-    $('btn-back-lobby').addEventListener('click', () => {
-      state.phase = 'lobby';
-      render();
-    });
-    $('btn-quick-restart').addEventListener('click', () => {
-      state.phase = 'lobby';
-      render();
-    });
+    $('btn-open-lobby').addEventListener('click', () => { state.phase = 'lobby'; render(); });
+    $('btn-back-lobby').addEventListener('click', () => { state.phase = 'lobby'; render(); });
+    $('btn-quick-restart').addEventListener('click', () => { state.phase = 'lobby'; render(); });
     $('btn-next-round').addEventListener('click', () => {
       const champ = state.players.find((p) => p.score >= state.config.pointsToWin);
-      if (champ) {
-        state.phase = 'lobby';
-        render();
-        return;
-      }
+      if (champ) { state.phase = 'lobby'; render(); return; }
       state.czarIndex = (state.czarIndex + 1) % state.players.length;
       state.round += 1;
       startRound();
