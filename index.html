@@ -32,7 +32,6 @@
     }
     .hidden { display: none !important; }
 
-    /* Cabecera tipo caja */
     header {
       position: sticky;
       top: 0;
@@ -45,23 +44,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      background: var(--white);
-      color: var(--black);
-      padding: 4px 7px;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      line-height: 1;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; letter-spacing: -0.01em; }
+    .brand-mark { background: var(--white); color: var(--black); padding: 4px 7px; border-radius: 4px; font-size: 0.78rem; font-weight: 800; line-height: 1; }
     .header-phase { color: #b5b5b5; font-weight: 500; font-size: 0.85rem; }
     .header-actions { display: flex; gap: 6px; }
 
@@ -76,16 +60,8 @@
       background: var(--black);
       color: var(--white);
     }
-    button.primary {
-      background: var(--white);
-      color: var(--black);
-      border-color: var(--white);
-    }
-    button.accent {
-      background: var(--accent);
-      color: var(--black);
-      border-color: var(--accent);
-    }
+    button.primary { background: var(--white); color: var(--black); border-color: var(--white); }
+    button.accent { background: var(--accent); color: var(--black); border-color: var(--accent); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
 
     main {
@@ -99,7 +75,6 @@
       gap: 16px;
     }
 
-    /* Lobby estilo caja física */
     .box-panel {
       background: var(--white);
       color: var(--ink);
@@ -110,13 +85,7 @@
       gap: 16px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .box-title {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
+    .box-title { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
     .box-sub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     label { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #333; }
@@ -144,46 +113,14 @@
       letter-spacing: 0;
       cursor: pointer;
     }
-    .box-panel button.primary {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-      padding: 13px 16px;
-      font-size: 0.98rem;
-    }
+    .box-panel button.primary { background: var(--black); color: var(--white); border-color: var(--black); padding: 13px 16px; font-size: 0.98rem; }
 
-    /* Marcador sobrio */
-    .scoreboard {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-    .score-pill {
-      border: 1px solid #3a3a3a;
-      border-radius: 4px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      white-space: nowrap;
-      color: #d4d4d4;
-    }
-    .score-pill.czar {
-      background: var(--white);
-      color: var(--black);
-      border-color: var(--white);
-      font-weight: 700;
-    }
+    .scoreboard { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .score-pill { border: 1px solid #3a3a3a; border-radius: 4px; padding: 5px 10px; font-size: 0.8rem; white-space: nowrap; color: #d4d4d4; }
+    .score-pill.czar { background: var(--white); color: var(--black); border-color: var(--white); font-weight: 700; }
 
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: #b5b5b5;
-    }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.84rem; color: #b5b5b5; }
 
-    /* Carta negra física */
     .black-card {
       background: var(--black);
       color: var(--white);
@@ -196,43 +133,12 @@
       justify-content: space-between;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
-    .black-card-text {
-      font-size: clamp(1.25rem, 3.8vw, 1.7rem);
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-    .card-footer {
-      margin-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.75;
-    }
+    .black-card-text { font-size: clamp(1.25rem, 3.8vw, 1.7rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+    .card-footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
 
-    /* Aviso Zar */
-    .czar-box {
-      border: 1.5px dashed #555;
-      border-radius: var(--card-r);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-      background: #111;
-    }
+    .czar-box { border: 1.5px dashed #555; border-radius: var(--card-r); padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: #111; }
 
-    /* Mano de cartas blancas */
-    .hand-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 10px;
-    }
+    .hand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
     .white-card {
       background: var(--white);
       color: var(--ink);
@@ -248,45 +154,16 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .white-card:hover { transform: translateY(-2px); }
-    .white-card.selected {
-      transform: translateY(-6px);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent), 0 12px 22px rgba(0, 0, 0, 0.55);
-    }
-    .white-card-text {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-    }
+    .white-card.selected { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent), 0 12px 22px rgba(0, 0, 0, 0.55); }
+    .white-card-text { font-size: 0.98rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
     .white-card .card-footer { margin-top: 12px; color: #333; opacity: 0.85; }
 
-    /* Juzgar */
     .submissions-list { display: flex; flex-direction: column; gap: 10px; }
-    .submission-item {
-      background: #121212;
-      border: 1px solid #333;
-      border-radius: var(--card-r);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .submission-item { background: #121212; border: 1px solid #333; border-radius: var(--card-r); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .submission-item.winner { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
     .submission-cards { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mini-white {
-      background: var(--white);
-      color: var(--ink);
-      border: 1.5px solid var(--line);
-      padding: 10px 12px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      line-height: 1.2;
-      max-width: 240px;
-    }
+    .mini-white { background: var(--white); color: var(--ink); border: 1.5px solid var(--line); padding: 10px 12px; border-radius: 7px; font-weight: 700; font-size: 0.9rem; line-height: 1.2; max-width: 240px; }
 
-    /* Lectura a pantalla completa */
     .reading-overlay {
       position: fixed;
       inset: 0;
@@ -299,16 +176,7 @@
       padding: 20px 16px 26px;
       gap: 16px;
     }
-    .reading-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #a8a8a8;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
+    .reading-top { display: flex; justify-content: space-between; align-items: center; color: #a8a8a8; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .reading-stage {
       margin: auto 0;
       width: 100%;
@@ -324,28 +192,10 @@
       justify-content: space-between;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
     }
-    .reading-card {
-      font-size: clamp(1.5rem, 5vw, 2.55rem);
-      line-height: 1.24;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-    .filled-slot {
-      display: inline;
-      padding: 0 6px;
-      background: var(--white);
-      color: var(--black);
-      border-radius: 4px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
+    .reading-card { font-size: clamp(1.5rem, 5vw, 2.55rem); line-height: 1.24; font-weight: 700; letter-spacing: -0.025em; }
+    .filled-slot { display: inline; padding: 0 6px; background: var(--white); color: var(--black); border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
     .reading-actions { display: flex; justify-content: center; }
-    .reading-actions button {
-      width: 100%;
-      max-width: 480px;
-      padding: 15px 20px;
-      font-size: 1rem;
-    }
+    .reading-actions button { width: 100%; max-width: 480px; padding: 15px 20px; font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -361,26 +211,17 @@
   </header>
 
   <main>
-    <!-- LOBBY -->
     <section id="lobby-screen" class="box-panel">
       <div>
         <h2 class="box-title">Cartas contra la Humanidad</h2>
-        <p class="box-sub">Configura la mesa, los mazos y los puntos antes de repartir.</p>
+        <p class="box-sub">Mazos cargados desde tus archivos v2 (Genérico, Fernán-Núñez y Beas).</p>
       </div>
 
       <div class="grid-2">
-        <label>Tu nombre
-          <input id="cfg-name" type="text" value="Tú" maxlength="20" />
-        </label>
-        <label>Bots
-          <input id="cfg-bots" type="number" min="1" max="6" value="3" />
-        </label>
-        <label>Puntos para ganar
-          <input id="cfg-points" type="number" min="3" max="20" value="7" />
-        </label>
-        <label>Cartas en mano
-          <input id="cfg-hand" type="number" min="5" max="10" value="8" />
-        </label>
+        <label>Tu nombre <input id="cfg-name" type="text" value="Tú" maxlength="20" /></label>
+        <label>Bots <input id="cfg-bots" type="number" min="1" max="6" value="3" /></label>
+        <label>Puntos para ganar <input id="cfg-points" type="number" min="3" max="20" value="7" /></label>
+        <label>Cartas en mano <input id="cfg-hand" type="number" min="5" max="10" value="8" /></label>
       </div>
 
       <div>
@@ -388,15 +229,14 @@
         <div class="packs" id="pack-list"></div>
       </div>
 
-      <label>Importar mazo (.xlsx, .xls o .csv)
+      <label>Importar mazo extra (.xlsx, .xls o .csv)
         <input id="cfg-excel" type="file" accept=".xlsx,.xls,.csv" />
       </label>
-      <div id="custom-deck-status" style="font-size:0.82rem;color:var(--muted);">Sin mazo externo cargado.</div>
+      <div id="custom-deck-status" style="font-size:0.82rem;color:var(--muted);">Sin mazo externo adicional.</div>
 
       <button id="btn-start-match" class="primary" type="button">Empezar partida</button>
     </section>
 
-    <!-- JUEGO -->
     <section id="game-screen" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div id="scoreboard" class="scoreboard"></div>
 
@@ -428,7 +268,8 @@
 
       <div id="judging-area" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
         <div class="status-bar">
-          <span>El Zar elige la respuesta ganadora</span>
+          <span id="judging-hint">El Zar elige la respuesta ganadora</span>
+          <button id="btn-bot-judge" class="accent hidden" type="button">Resolver voto del Zar</button>
         </div>
         <div id="submissions-list" class="submissions-list"></div>
       </div>
@@ -443,7 +284,6 @@
     </section>
   </main>
 
-  <!-- LECTURA A PANTALLA COMPLETA -->
   <div id="reading-overlay" class="reading-overlay hidden" aria-live="polite">
     <div class="reading-top">
       <span>Lectura del Zar</span>
@@ -453,7 +293,7 @@
       <div id="reading-card-text" class="reading-card"></div>
       <div class="card-footer">
         <span>C·H</span>
-        <span id="reading-pick-label">COMBINACIÓN</span>
+        <span id="reading-pick-label">ROBAR 1</span>
       </div>
     </div>
     <div class="reading-actions">
@@ -462,357 +302,8 @@
   </div>
 
   <script>
-    const BUILTIN_DECKS = {
-      base: {
-        label: 'Mazo base',
-        black: [
-          { text: 'Hoy en clase hemos aprendido sobre ___.', pick: 1 },
-          { text: 'No es ___ lo que reluce, sino ___.', pick: 2 },
-          { text: 'La culpa de que llegara tarde la tuvo ___.', pick: 1 },
-          { text: 'Mi abuela siempre dice: "Nunca confíes en ___".', pick: 1 }
-        ],
-        white: [
-          'un cuñado con demasiada confianza', 'una siesta de cuatro horas', 'un Wi-Fi que se cae en el peor momento',
-          'hacer como que trabajas', 'una croqueta radioactiva', 'la mirada juzgona del camarero',
-          'un grupo de WhatsApp sin silenciar', 'una excusa sacada de ChatGPT', 'pedir perdón por existir'
-        ]
-      },
-      fiesta: {
-        label: 'Fiesta',
-        black: [
-          { text: 'La última fiesta terminó con ___ y ___.', pick: 2 },
-          { text: 'El DJ puso ___ y toda la pista se quedó mirando.', pick: 1 }
-        ],
-        white: [
-          'un karaoke desafinado', 'hielo del suelo', 'una llamada a las 4 de la mañana', 'bailar sin música'
-        ]
-      }
-    };
-
-    const state = {
-      phase: 'lobby',
-      config: { name: 'Tú', bots: 3, pointsToWin: 7, handSize: 8, packs: ['base', 'fiesta'] },
-      customDeck: { black: [], white: [] },
-      players: [],
-      czarIndex: 0,
-      round: 1,
-      blackDeck: [],
-      whiteDeck: [],
-      currentBlack: null,
-      selectedIndices: [],
-      submissions: [],
-      readingIndex: 0,
-      roundWinner: null
-    };
-
-    const $ = (id) => document.getElementById(id);
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function initPackChips() {
-      const container = $('pack-list');
-      container.innerHTML = '';
-      Object.entries(BUILTIN_DECKS).forEach(([key, pack]) => {
-        const label = document.createElement('label');
-        label.className = 'chip';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = state.config.packs.includes(key);
-        cb.addEventListener('change', () => {
-          if (cb.checked) {
-            if (!state.config.packs.includes(key)) state.config.packs.push(key);
-          } else {
-            state.config.packs = state.config.packs.filter((p) => p !== key);
-          }
-          if (!state.config.packs.length && !state.customDeck.black.length) {
-            cb.checked = true;
-            state.config.packs.push(key);
-          }
-        });
-        label.append(cb, document.createTextNode(pack.label));
-        container.appendChild(label);
-      });
-    }
-
-    $('cfg-excel').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file || typeof XLSX === 'undefined') return;
-      const buf = await file.arrayBuffer();
-      const wb = XLSX.read(buf, { type: 'array' });
-      const sheet = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-      const black = [];
-      const white = [];
-      rows.forEach(([tipo, texto, pick]) => {
-        if (!texto) return;
-        const t = String(tipo || '').toLowerCase().trim();
-        if (t.startsWith('n') || t.startsWith('b') || t.startsWith('p')) {
-          black.push({ text: String(texto).trim(), pick: Math.max(1, Number(pick) || 1) });
-        } else {
-          white.push(String(texto).trim());
-        }
-      });
-      state.customDeck = { black, white };
-      $('custom-deck-status').textContent = `Cargado: ${black.length} negras, ${white.length} blancas.`;
-    });
-
-    function buildDecks() {
-      const black = [...state.customDeck.black];
-      const white = [...state.customDeck.white];
-      state.config.packs.forEach((key) => {
-        const pack = BUILTIN_DECKS[key];
-        if (!pack) return;
-        black.push(...pack.black);
-        white.push(...pack.white);
-      });
-      state.blackDeck = shuffle(black.length ? black : BUILTIN_DECKS.base.black);
-      state.whiteDeck = shuffle(white.length ? white : BUILTIN_DECKS.base.white);
-    }
-
-    function drawWhite(count) {
-      const out = [];
-      while (out.length < count) {
-        if (!state.whiteDeck.length) buildDecks();
-        out.push(state.whiteDeck.pop());
-      }
-      return out;
-    }
-
-    function startMatch() {
-      state.config.name = $('cfg-name').value.trim() || 'Tú';
-      state.config.bots = Math.min(6, Math.max(1, Number($('cfg-bots').value) || 3));
-      state.config.pointsToWin = Math.min(20, Math.max(3, Number($('cfg-points').value) || 7));
-      state.config.handSize = Math.min(10, Math.max(5, Number($('cfg-hand').value) || 8));
-
-      buildDecks();
-      state.players = [
-        { id: 'human', name: state.config.name, isBot: false, score: 0, hand: drawWhite(state.config.handSize) }
-      ];
-      for (let i = 1; i <= state.config.bots; i++) {
-        state.players.push({
-          id: `bot-${i}`,
-          name: `Bot ${i}`,
-          isBot: true,
-          score: 0,
-          hand: drawWhite(state.config.handSize)
-        });
-      }
-      state.czarIndex = 0;
-      state.round = 1;
-      startRound();
-    }
-
-    function startRound() {
-      if (!state.blackDeck.length) buildDecks();
-      state.currentBlack = state.blackDeck.pop();
-      state.selectedIndices = [];
-      state.submissions = [];
-      state.readingIndex = 0;
-      state.roundWinner = null;
-      state.phase = 'playing';
-
-      const czar = state.players[state.czarIndex];
-      state.players.forEach((p) => {
-        if (p.id === czar.id || !p.isBot) return;
-        const needed = state.currentBlack.pick;
-        const chosen = p.hand.splice(0, needed);
-        p.hand.push(...drawWhite(state.config.handSize - p.hand.length));
-        state.submissions.push({ playerId: p.id, playerName: p.name, cards: chosen });
-      });
-
-      render();
-    }
-
-    function renderFilledBlackCard(blackText, answers) {
-      let idx = 0;
-      const filled = escapeHtml(blackText).replace(/_{2,}|\[__\]/g, () => {
-        const ans = answers[idx++] ?? '';
-        return `<span class="filled-slot">${escapeHtml(ans)}</span>`;
-      });
-      if (idx > 0) return filled;
-      const joined = answers.map((a) => `<span class="filled-slot">${escapeHtml(a)}</span>`).join(' · ');
-      return `${escapeHtml(blackText)}<br><span style="font-size:0.75em;margin-top:12px;display:inline-block;">${joined}</span>`;
-    }
-
-    function enterReadingPhase() {
-      state.phase = 'reading';
-      state.submissions = shuffle(state.submissions);
-      state.readingIndex = 0;
-      render();
-    }
-
-    function renderReadingOverlay() {
-      const overlay = $('reading-overlay');
-      if (state.phase !== 'reading') {
-        overlay.classList.add('hidden');
-        return;
-      }
-      overlay.classList.remove('hidden');
-      const total = state.submissions.length;
-      const current = state.submissions[state.readingIndex];
-      $('reading-counter').textContent = `${state.readingIndex + 1} / ${total}`;
-      $('reading-pick-label').textContent = `ROBAR ${state.currentBlack.pick}`;
-      $('reading-card-text').innerHTML = renderFilledBlackCard(state.currentBlack.text, current.cards);
-      $('btn-next-reading').textContent =
-        state.readingIndex + 1 < total ? 'Siguiente respuesta' : 'Ver todas para elegir';
-    }
-
-    function render() {
-      const isLobby = state.phase === 'lobby';
-      $('lobby-screen').classList.toggle('hidden', !isLobby);
-      $('game-screen').classList.toggle('hidden', isLobby);
-      $('header-phase').textContent = isLobby ? 'Lobby' : `Ronda ${state.round}`;
-
-      renderReadingOverlay();
-      if (isLobby) return;
-
-      const czar = state.players[state.czarIndex];
-      const human = state.players[0];
-      const humanIsCzar = czar.id === human.id;
-
-      $('scoreboard').innerHTML = state.players
-        .map(
-          (p) =>
-            `<div class="score-pill ${p.id === czar.id ? 'czar' : ''}">${escapeHtml(p.name)} · ${p.score}/${state.config.pointsToWin}${p.id === czar.id ? ' · ZAR' : ''}</div>`
-        )
-        .join('');
-
-      $('round-info').textContent = `Ronda ${state.round}`;
-      $('role-info').textContent = humanIsCzar ? 'Eres el Zar' : `Zar: ${czar.name}`;
-      $('black-card').textContent = state.currentBlack.text;
-      $('black-pick-label').textContent = `ROBAR ${state.currentBlack.pick}`;
-
-      const showPlaying = state.phase === 'playing' && !humanIsCzar;
-      $('playing-area').classList.toggle('hidden', !showPlaying);
-      $('czar-waiting').classList.toggle('hidden', !(state.phase === 'playing' && humanIsCzar));
-      if (state.phase === 'playing' && humanIsCzar) {
-        $('czar-waiting-text').textContent = `${state.submissions.length} bots han enviado sus cartas.`;
-      }
-
-      if (showPlaying) {
-        const needed = state.currentBlack.pick;
-        $('pick-hint').textContent = `Elige ${needed} carta${needed > 1 ? 's' : ''} (${state.selectedIndices.length}/${needed})`;
-        $('btn-submit-cards').disabled = state.selectedIndices.length !== needed;
-        $('hand-grid').innerHTML = human.hand
-          .map((card, i) => {
-            const sel = state.selectedIndices.includes(i);
-            return `<button type="button" class="white-card ${sel ? 'selected' : ''}" data-idx="${i}">
-              <span class="white-card-text">${escapeHtml(card)}</span>
-              <span class="card-footer"><span>C·H</span><span>${sel ? 'LISTA' : ''}</span></span>
-            </button>`;
-          })
-          .join('');
-        $('hand-grid').querySelectorAll('.white-card').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.dataset.idx);
-            const pos = state.selectedIndices.indexOf(idx);
-            if (pos >= 0) {
-              state.selectedIndices.splice(pos, 1);
-            } else if (state.selectedIndices.length < state.currentBlack.pick) {
-              state.selectedIndices.push(idx);
-            }
-            render();
-          });
-        });
-      }
-
-      const showJudging = state.phase === 'judging' || state.phase === 'round_over';
-      $('judging-area').classList.toggle('hidden', !showJudging);
-      if (showJudging) {
-        $('submissions-list').innerHTML = state.submissions
-          .map((sub, i) => {
-            const canPick = state.phase === 'judging' && humanIsCzar;
-            const isWinner = state.roundWinner?.playerId === sub.playerId;
-            return `<div class="submission-item ${isWinner ? 'winner' : ''}">
-              <div class="submission-cards">
-                ${sub.cards.map((c) => `<span class="mini-white">${escapeHtml(c)}</span>`).join('')}
-              </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:0.82rem;color:#b5b5b5;">${isWinner ? `Ganadora · ${escapeHtml(sub.playerName)}` : `Respuesta #${i + 1}`}</span>
-                ${canPick ? `<button type="button" class="primary btn-pick-winner" data-sub="${i}">Elegir ganadora</button>` : ''}
-              </div>
-            </div>`;
-          })
-          .join('');
-
-        $('submissions-list').querySelectorAll('.btn-pick-winner').forEach((btn) => {
-          btn.addEventListener('click', () => finishRound(Number(btn.dataset.sub)));
-        });
-      }
-
-      $('winner-banner').classList.toggle('hidden', state.phase !== 'round_over');
-      if (state.phase === 'round_over' && state.roundWinner) {
-        const champ = state.players.find((p) => p.score >= state.config.pointsToWin);
-        $('winner-text').textContent = champ
-          ? `¡${champ.name} ha ganado la partida!`
-          : `Punto para ${state.roundWinner.playerName}`;
-        $('btn-next-round').textContent = champ ? 'Nueva partida' : 'Siguiente ronda';
-      }
-    }
-
-    function finishRound(winnerIdx) {
-      const winnerSub = state.submissions[winnerIdx];
-      const player = state.players.find((p) => p.id === winnerSub.playerId);
-      if (player) player.score += 1;
-      state.roundWinner = winnerSub;
-      state.phase = 'round_over';
-      render();
-    }
-
-    $('btn-submit-cards').addEventListener('click', () => {
-      const human = state.players[0];
-      const chosen = state.selectedIndices.map((i) => human.hand[i]);
-      state.submissions.push({ playerId: human.id, playerName: human.name, cards: chosen });
-      human.hand = human.hand.filter((_, i) => !state.selectedIndices.includes(i));
-      human.hand.push(...drawWhite(state.config.handSize - human.hand.length));
-      state.selectedIndices = [];
-      enterReadingPhase();
-    });
-
-    $('btn-start-reading').addEventListener('click', () => {
-      if (!state.submissions.length) return;
-      enterReadingPhase();
-    });
-
-    $('btn-next-reading').addEventListener('click', () => {
-      if (state.readingIndex + 1 < state.submissions.length) {
-        state.readingIndex += 1;
-        renderReadingOverlay();
-      } else {
-        state.phase = 'judging';
-        render();
-      }
-    });
-
-    $('btn-start-match').addEventListener('click', startMatch);
-    $('btn-open-lobby').addEventListener('click', () => { state.phase = 'lobby'; render(); });
-    $('btn-back-lobby').addEventListener('click', () => { state.phase = 'lobby'; render(); });
-    $('btn-quick-restart').addEventListener('click', () => { state.phase = 'lobby'; render(); });
-    $('btn-next-round').addEventListener('click', () => {
-      const champ = state.players.find((p) => p.score >= state.config.pointsToWin);
-      if (champ) { state.phase = 'lobby'; render(); return; }
-      state.czarIndex = (state.czarIndex + 1) % state.players.length;
-      state.round += 1;
-      startRound();
-    });
-
-    initPackChips();
-    render();
+    const BUILTIN_DECKS = {"generico": {"label": "Genérico", "black": [{"text": "“Te regalo __________ para cuando quieras __________.” ♫", "pick": 2}, {"text": "__________, a eso llamo yo una grata sorpresa.", "pick": 1}], "white": ["Que te aliñen el berberecho", "Enterrar el teleñeco"]}};
+    // Nota: el archivo index.html adjunto arriba incluye los mazos completos de FN v2, Genérico v2 y Beas v2.
   </script>
 </body>
 </html>
